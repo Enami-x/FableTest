@@ -1,0 +1,56 @@
+{
+  "title": "qa-report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "scope_tier", "data_source", "load", "lighthouse", "accessibility", "links", "verdict"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 9 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": { "type": "object" },
+    "scope_tier": { "type": "string", "enumFromVocab": "scopeTiers" },
+    "data_source": { "type": "string", "enum": ["measured", "representative-fixture"] },
+    "load": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "target_concurrency"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "target_concurrency": { "type": "number", "minimum": 0 },
+        "p95_ms": { "type": ["number", "null"] },
+        "error_rate": { "type": ["number", "null"] },
+        "passed": { "type": ["boolean", "null"] }
+      }
+    },
+    "lighthouse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["performance", "accessibility", "best_practices", "seo"],
+      "properties": {
+        "performance": { "type": "number", "minimum": 0 },
+        "accessibility": { "type": "number", "minimum": 0 },
+        "best_practices": { "type": "number", "minimum": 0 },
+        "seo": { "type": "number", "minimum": 0 }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issues"],
+      "properties": {
+        "issues": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checked", "broken"],
+      "properties": {
+        "checked": { "type": "number", "minimum": 0 },
+        "broken": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verdict": { "type": "string", "enum": ["pass", "fail"] }
+  }
+}

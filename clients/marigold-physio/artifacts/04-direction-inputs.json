@@ -1,0 +1,27 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 4,
+  "generated_at": "2026-07-03T17:30:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "scopeTiers": "1.0.0" },
+  "audience_profile": {
+    "demographics": "Active adults 28–55, North London, self-pay + referred, mobile-first.",
+    "sophistication": "medium",
+    "decision_drivers": ["fast booking", "fixes my specific problem", "credibility", "clear price"],
+    "objections": ["worth it vs NHS wait", "having to phone during work", "access/parking"]
+  },
+  "positioning_angle": "Book the right physio in two taps — clear prices, real humans. Warm-but-expert, between clinical and premium-aloof; women's health as a differentiator.",
+  "brand_voice_guardrails": [
+    "Reassuring and plain-spoken; no jargon without a plain-English gloss",
+    "Confident about expertise (HCPC/CSP) without being clinical or cold",
+    "Never fear-based; focus on getting back to what you love"
+  ],
+  "scope_tier": "T3",
+  "content_inventory": {
+    "exists": ["practitioner bios", "clinic photos", "logo"],
+    "to_write": ["all page copy", "per-service descriptions", "SEO metadata", "legal pages (UK/GDPR templates)"]
+  },
+  "checkpoint_edits": [
+    "Reviewer confirmed T3 and positioning angle at Checkpoint A; added women's-health emphasis to voice guardrails."
+  ]
+}

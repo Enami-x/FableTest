@@ -1,0 +1,44 @@
+{
+  "title": "client-profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "goals", "audience", "brand_voice", "scope_signal", "stated_competitors", "must_have_features", "content_ownership"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 2 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": { "type": "object" },
+    "goals": { "type": "array", "items": { "type": "string" } },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "type": "string" },
+        "segments": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "brand_voice": { "type": "array", "items": { "type": "string" } },
+    "scope_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["budget_band", "suggested_tier"],
+      "properties": {
+        "budget_band": { "type": "string", "enum": ["unknown", "low", "medium", "high"] },
+        "suggested_tier": { "type": "string", "enumFromVocab": "scopeTiers" }
+      }
+    },
+    "stated_competitors": { "type": "array", "items": { "type": "string" } },
+    "must_have_features": { "type": "array", "items": { "type": "string" } },
+    "content_ownership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["client_supplies", "we_produce"],
+      "properties": {
+        "client_supplies": { "type": "array", "items": { "type": "string" } },
+        "we_produce": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

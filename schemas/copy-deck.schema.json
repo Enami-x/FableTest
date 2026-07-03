@@ -1,0 +1,110 @@
+{
+  "title": "copy-deck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "pages", "voice_notes", "legal_pages"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 6 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": {
+      "type": "object",
+      "required": ["blockTypes", "scopeTiers"],
+      "properties": {
+        "blockTypes": { "type": "string" },
+        "scopeTiers": { "type": "string" }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "title", "purpose", "priority", "is_legal", "blocks", "seo"],
+        "properties": {
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "purpose": { "type": "string" },
+          "priority": { "type": "number", "minimum": 1 },
+          "is_legal": { "type": "boolean" },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["block_type"],
+              "properties": {
+                "block_type": { "type": "string", "enumFromVocab": "blockTypes" },
+                "heading": { "type": "string" },
+                "subhead": { "type": "string" },
+                "body": { "type": "string" },
+                "cta": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["label", "href"],
+                  "properties": {
+                    "label": { "type": "string" },
+                    "href": { "type": "string" }
+                  }
+                },
+                "media_hint": { "type": "string" },
+                "items": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name", "label", "type"],
+                    "properties": {
+                      "name": { "type": "string" },
+                      "label": { "type": "string" },
+                      "type": { "type": "string", "enum": ["text", "email", "tel", "textarea", "select", "checkbox"] },
+                      "required": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "seo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "description"],
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "target_phrases": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "voice_notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["do", "dont"],
+      "properties": {
+        "do": { "type": "array", "items": { "type": "string" } },
+        "dont": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "legal_pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "template_source", "jurisdiction", "review_status"],
+        "properties": {
+          "slug": { "type": "string" },
+          "template_source": { "type": "string" },
+          "jurisdiction": { "type": "string" },
+          "fields_filled": { "type": "array", "items": { "type": "string" } },
+          "review_status": { "type": "string", "enum": ["template-unreviewed", "human-reviewed", "lawyer-reviewed", "placeholder"] }
+        }
+      }
+    }
+  }
+}

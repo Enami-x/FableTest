@@ -1,0 +1,60 @@
+{
+  "scopeTiers": {
+    "version": "1.0.0",
+    "enum": ["T1", "T2", "T3", "T4"],
+    "definitions": {
+      "T1": {
+        "name": "Brochure",
+        "summary": "Static marketing site, up to ~5 pages, no backend.",
+        "backend": "none",
+        "features": ["static pages", "no forms beyond mailto", "no CMS"],
+        "qa": { "loadTestRequired": false, "targetConcurrency": 0 }
+      },
+      "T2": {
+        "name": "Brochure+",
+        "summary": "Marketing site with CMS and contact/lead forms via serverless.",
+        "backend": "serverless-forms",
+        "features": ["git-based CMS (optional)", "contact/lead forms", "serverless form handler"],
+        "qa": { "loadTestRequired": false, "targetConcurrency": 20 }
+      },
+      "T3": {
+        "name": "Transactional",
+        "summary": "Booking (Cal.com) or e-commerce (Snipcart/Stripe) integrated.",
+        "backend": "saas-integration",
+        "features": ["booking or checkout flow", "third-party SaaS integration", "webhook handling"],
+        "qa": { "loadTestRequired": true, "targetConcurrency": 50 }
+      },
+      "T4": {
+        "name": "Custom",
+        "summary": "Bespoke backend/API. Scoped and priced separately from the standard pipeline.",
+        "backend": "custom-api",
+        "features": ["custom API", "database", "auth as needed"],
+        "qa": { "loadTestRequired": true, "targetConcurrency": 100 }
+      }
+    }
+  },
+  "blockTypes": {
+    "version": "1.0.0",
+    "enum": [
+      "hero",
+      "feature-grid",
+      "feature-split",
+      "testimonial",
+      "logo-cloud",
+      "stats",
+      "pricing",
+      "faq",
+      "cta-band",
+      "gallery",
+      "team",
+      "contact-form",
+      "rich-text",
+      "footer"
+    ]
+  },
+  "designTokens": {
+    "version": "1.0.0",
+    "canonicalForm": "tailwind-theme-extend",
+    "requiredKeys": ["colors", "fontFamily", "fontSize", "borderRadius", "spacing"]
+  }
+}

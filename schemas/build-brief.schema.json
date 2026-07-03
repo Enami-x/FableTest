@@ -1,0 +1,52 @@
+{
+  "title": "build-brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "scope_tier", "design", "copy"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 6 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": {
+      "type": "object",
+      "required": ["scopeTiers", "blockTypes", "designTokens"],
+      "properties": {
+        "scopeTiers": { "type": "string" },
+        "blockTypes": { "type": "string" },
+        "designTokens": { "type": "string" }
+      }
+    },
+    "scope_tier": { "type": "string", "enumFromVocab": "scopeTiers" },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "imagery_direction"],
+      "properties": {
+        "tokens": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["colors", "fontFamily", "fontSize", "borderRadius", "spacing"],
+          "properties": {
+            "colors": { "type": "object" },
+            "fontFamily": { "type": "object" },
+            "fontSize": { "type": "object" },
+            "borderRadius": { "type": "object" },
+            "spacing": { "type": "object" }
+          }
+        },
+        "imagery_direction": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pages", "voice_notes", "legal_pages"],
+      "properties": {
+        "pages": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": true } },
+        "voice_notes": { "type": "object" },
+        "legal_pages": { "type": "array", "items": { "type": "object", "additionalProperties": true } }
+      }
+    }
+  }
+}

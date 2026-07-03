@@ -1,0 +1,491 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 6,
+  "generated_at": "2026-07-04T13:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": {
+    "blockTypes": "1.0.0",
+    "scopeTiers": "1.0.0"
+  },
+  "pages": [
+    {
+      "slug": "/",
+      "title": "Home",
+      "purpose": "Convert mobile visitors to a booking; establish warm-expert credibility.",
+      "priority": 1,
+      "is_legal": false,
+      "blocks": [
+        {
+          "block_type": "hero",
+          "heading": "Book the right physio in two taps.",
+          "subhead": "Clear prices, real humans, appointments that fit around work. Islington's musculoskeletal clinic for sports injury, post-op rehab and women's health.",
+          "cta": {
+            "label": "Book online",
+            "href": "/book"
+          },
+          "media_hint": "Candid shot of a practitioner guiding a patient through a movement, warm natural light."
+        },
+        {
+          "block_type": "stats",
+          "heading": "Trusted by North London",
+          "items": [
+            {
+              "value": "4.8★",
+              "label": "127 Google reviews"
+            },
+            {
+              "value": "Same week",
+              "label": "appointments"
+            },
+            {
+              "value": "HCPC",
+              "label": "registered physios"
+            }
+          ]
+        },
+        {
+          "block_type": "feature-grid",
+          "heading": "What we treat",
+          "items": [
+            {
+              "heading": "Sports injury",
+              "body": "Get back to training with a clear, staged rehab plan."
+            },
+            {
+              "heading": "Post-op rehab",
+              "body": "Structured recovery after surgery, in step with your consultant."
+            },
+            {
+              "heading": "Women's health",
+              "body": "Pre- and postnatal physiotherapy from specialists."
+            }
+          ]
+        },
+        {
+          "block_type": "feature-split",
+          "heading": "Women's health, done properly",
+          "body": "Pre- and postnatal rehab is under-served locally. Our specialists give you time, privacy and a plan — not a rushed appointment.",
+          "cta": {
+            "label": "See women's health",
+            "href": "/services"
+          },
+          "media_hint": "Warm, private treatment-room moment; diverse ages."
+        },
+        {
+          "block_type": "testimonial",
+          "items": [
+            {
+              "quote": "Booked on my phone in a minute and actually got fixed. No phone-tag.",
+              "attribution": "Priya, runner"
+            },
+            {
+              "quote": "They explained everything in plain English after my knee op.",
+              "attribution": "Tom, post-op rehab"
+            }
+          ]
+        },
+        {
+          "block_type": "faq",
+          "heading": "Common questions",
+          "items": [
+            {
+              "q": "Do I need a GP referral?",
+              "a": "No — you can book directly as a self-pay patient."
+            },
+            {
+              "q": "Can I claim on insurance?",
+              "a": "Yes, we work with major insurers. Bring your authorisation code."
+            }
+          ]
+        },
+        {
+          "block_type": "cta-band",
+          "heading": "Ready to get moving?",
+          "body": "Same-week appointments, clear prices.",
+          "cta": {
+            "label": "Book online",
+            "href": "/book"
+          }
+        },
+        {
+          "block_type": "footer",
+          "items": [
+            {
+              "nav": [
+                "Home",
+                "Services",
+                "Pricing",
+                "About",
+                "Book",
+                "Contact"
+              ]
+            },
+            {
+              "legal": [
+                "Privacy",
+                "Terms",
+                "Cookies"
+              ]
+            },
+            {
+              "contact": "hello@marigoldphysio.co.uk · +44 20 7946 0321 · Islington, London"
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Physiotherapy in Islington | Marigold Physiotherapy",
+        "description": "Book physiotherapy in Islington for sports injury, post-op rehab and women's health. Same-week appointments, clear prices, HCPC-registered physios.",
+        "target_phrases": [
+          "physiotherapy Islington",
+          "sports injury physio North London",
+          "women's health physio Islington"
+        ]
+      }
+    },
+    {
+      "slug": "/services",
+      "title": "Services",
+      "purpose": "Per-service detail for SEO and to answer 'will they fix my problem'.",
+      "priority": 2,
+      "is_legal": false,
+      "blocks": [
+        {
+          "block_type": "rich-text",
+          "heading": "Our services",
+          "body": "Every treatment starts with a proper assessment and a plan you understand. Here's how we help across the problems we see most."
+        },
+        {
+          "block_type": "feature-grid",
+          "heading": "Areas of care",
+          "items": [
+            {
+              "heading": "Sports & musculoskeletal injury",
+              "body": "Assessment, hands-on treatment and a staged return-to-sport plan."
+            },
+            {
+              "heading": "Post-operative rehabilitation",
+              "body": "Consultant-aligned recovery for knee, hip, shoulder and spine surgery."
+            },
+            {
+              "heading": "Women's health",
+              "body": "Pre/postnatal, pelvic health and return-to-exercise support."
+            }
+          ]
+        },
+        {
+          "block_type": "faq",
+          "heading": "Service questions",
+          "items": [
+            {
+              "q": "How long is an appointment?",
+              "a": "Initial assessments are 45 minutes; follow-ups are 30."
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Physiotherapy Services | Sports, Post-op & Women's Health",
+        "description": "Physiotherapy for sports injury, post-operative rehab and women's health in Islington. Assessment-led, plain-English care plans.",
+        "target_phrases": [
+          "post-op physiotherapy Islington",
+          "pelvic health physio London"
+        ]
+      }
+    },
+    {
+      "slug": "/pricing",
+      "title": "Pricing",
+      "purpose": "Answer the pricing question competitors hide; reduce pre-call friction.",
+      "priority": 2,
+      "is_legal": false,
+      "blocks": [
+        {
+          "block_type": "pricing",
+          "heading": "Simple, published prices",
+          "items": [
+            {
+              "name": "Initial assessment",
+              "price": "£75",
+              "features": [
+                "45 minutes",
+                "assessment + first treatment",
+                "care plan"
+              ],
+              "cta": {
+                "label": "Book",
+                "href": "/book"
+              }
+            },
+            {
+              "name": "Follow-up",
+              "price": "£60",
+              "features": [
+                "30 minutes",
+                "hands-on treatment",
+                "progress review"
+              ],
+              "cta": {
+                "label": "Book",
+                "href": "/book"
+              }
+            }
+          ]
+        },
+        {
+          "block_type": "faq",
+          "heading": "Pricing & insurance",
+          "items": [
+            {
+              "q": "Do you offer packages?",
+              "a": "Yes — ask about multi-session packages at your first visit."
+            }
+          ]
+        },
+        {
+          "block_type": "cta-band",
+          "heading": "No surprises at the desk",
+          "cta": {
+            "label": "Book online",
+            "href": "/book"
+          }
+        }
+      ],
+      "seo": {
+        "title": "Physiotherapy Prices | Marigold Physiotherapy Islington",
+        "description": "Clear, published physiotherapy prices in Islington. Initial assessment £75, follow-ups £60. Insurer-friendly.",
+        "target_phrases": [
+          "physiotherapy prices Islington",
+          "how much does physio cost London"
+        ]
+      }
+    },
+    {
+      "slug": "/about",
+      "title": "About",
+      "purpose": "Credibility and human warmth; introduce the team.",
+      "priority": 3,
+      "is_legal": false,
+      "blocks": [
+        {
+          "block_type": "rich-text",
+          "heading": "Real people who'll get you moving",
+          "body": "We started Marigold because good physiotherapy shouldn't feel clinical or rushed. We give you time, straight answers, and a plan."
+        },
+        {
+          "block_type": "team",
+          "heading": "Meet the team",
+          "items": [
+            {
+              "name": "Dr Amara Okafor",
+              "role": "Clinical Lead, MSK",
+              "media_hint": "warm headshot"
+            },
+            {
+              "name": "James Reid",
+              "role": "Sports Physiotherapist",
+              "media_hint": "warm headshot"
+            }
+          ]
+        },
+        {
+          "block_type": "testimonial",
+          "items": [
+            {
+              "quote": "The most human clinic I've been to.",
+              "attribution": "Sara, postnatal rehab"
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "About Marigold Physiotherapy | Islington Physio Team",
+        "description": "Meet the HCPC-registered physiotherapists behind Marigold Physiotherapy in Islington.",
+        "target_phrases": [
+          "Islington physiotherapist",
+          "physio team North London"
+        ]
+      }
+    },
+    {
+      "slug": "/book",
+      "title": "Book",
+      "purpose": "The core conversion — integrated mobile-friendly booking (T3).",
+      "priority": 1,
+      "is_legal": false,
+      "blocks": [
+        {
+          "block_type": "rich-text",
+          "heading": "Book your appointment",
+          "body": "Choose a service and a time that suits you. Booking takes under a minute on your phone."
+        },
+        {
+          "block_type": "faq",
+          "heading": "Booking help",
+          "items": [
+            {
+              "q": "Can I reschedule?",
+              "a": "Yes, up to 24 hours before, from your confirmation email."
+            }
+          ]
+        }
+      ],
+      "seo": {
+        "title": "Book Physiotherapy Online | Marigold Physiotherapy",
+        "description": "Book physiotherapy in Islington online in under a minute. Same-week appointments.",
+        "target_phrases": [
+          "book physiotherapy online Islington"
+        ]
+      }
+    },
+    {
+      "slug": "/contact",
+      "title": "Contact",
+      "purpose": "Non-booking enquiries; capture leads.",
+      "priority": 2,
+      "is_legal": false,
+      "blocks": [
+        {
+          "block_type": "contact-form",
+          "heading": "Get in touch",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Your name",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "email",
+              "label": "Email",
+              "type": "email",
+              "required": true
+            },
+            {
+              "name": "phone",
+              "label": "Phone",
+              "type": "tel",
+              "required": false
+            },
+            {
+              "name": "message",
+              "label": "How can we help?",
+              "type": "textarea",
+              "required": true
+            }
+          ]
+        },
+        {
+          "block_type": "rich-text",
+          "body": "Prefer to talk? Call +44 20 7946 0321 or email hello@marigoldphysio.co.uk."
+        }
+      ],
+      "seo": {
+        "title": "Contact Marigold Physiotherapy | Islington",
+        "description": "Contact Marigold Physiotherapy in Islington by form, phone or email.",
+        "target_phrases": [
+          "contact physiotherapist Islington"
+        ]
+      }
+    },
+    {
+      "slug": "/privacy",
+      "title": "Privacy Policy",
+      "purpose": "UK GDPR privacy notice.",
+      "priority": 5,
+      "is_legal": true,
+      "blocks": [
+        {
+          "block_type": "rich-text",
+          "heading": "Privacy Policy",
+          "body": "TEMPLATE (UK GDPR) — describes what personal and health data we collect, lawful basis (Article 6/9), retention, and data-subject rights. Clinic-specific fields filled from intake. Not legal advice."
+        }
+      ],
+      "seo": {
+        "title": "Privacy Policy | Marigold Physiotherapy",
+        "description": "How Marigold Physiotherapy handles your personal and health data under UK GDPR."
+      }
+    },
+    {
+      "slug": "/terms",
+      "title": "Terms of Service",
+      "purpose": "Booking, cancellation and payment terms.",
+      "priority": 5,
+      "is_legal": true,
+      "blocks": [
+        {
+          "block_type": "rich-text",
+          "heading": "Terms of Service",
+          "body": "TEMPLATE — appointment, cancellation (24h), payment and liability terms. Clinic-specific fields filled from intake. Not legal advice."
+        }
+      ],
+      "seo": {
+        "title": "Terms of Service | Marigold Physiotherapy",
+        "description": "Booking, cancellation and payment terms for Marigold Physiotherapy."
+      }
+    },
+    {
+      "slug": "/cookies",
+      "title": "Cookie Notice",
+      "purpose": "PECR cookie notice.",
+      "priority": 5,
+      "is_legal": true,
+      "blocks": [
+        {
+          "block_type": "rich-text",
+          "heading": "Cookie Notice",
+          "body": "TEMPLATE (UK PECR) — cookies used (essential, analytics), consent handling. Not legal advice."
+        }
+      ],
+      "seo": {
+        "title": "Cookie Notice | Marigold Physiotherapy",
+        "description": "Cookies used by the Marigold Physiotherapy website and how to control them."
+      }
+    }
+  ],
+  "voice_notes": {
+    "do": [
+      "Plain English; gloss any clinical term",
+      "Lead with the patient's outcome",
+      "Show prices and qualifications plainly",
+      "Mention evening appointments"
+    ],
+    "dont": [
+      "Fear-based framing",
+      "Jargon without explanation",
+      "Corporate-clinical coldness"
+    ]
+  },
+  "legal_pages": [
+    {
+      "slug": "/privacy",
+      "template_source": "UK-GDPR-health-v2",
+      "jurisdiction": "UK (UK GDPR)",
+      "fields_filled": [
+        "controller name",
+        "contact",
+        "data categories incl. special-category health"
+      ],
+      "review_status": "template-unreviewed"
+    },
+    {
+      "slug": "/terms",
+      "template_source": "clinic-terms-v1",
+      "jurisdiction": "UK",
+      "fields_filled": [
+        "cancellation window",
+        "prices"
+      ],
+      "review_status": "template-unreviewed"
+    },
+    {
+      "slug": "/cookies",
+      "template_source": "UK-PECR-v1",
+      "jurisdiction": "UK (PECR)",
+      "fields_filled": [
+        "analytics provider"
+      ],
+      "review_status": "template-unreviewed"
+    }
+  ]
+}

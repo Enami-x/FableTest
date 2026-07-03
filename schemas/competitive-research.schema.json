@@ -1,0 +1,53 @@
+{
+  "title": "competitive-research",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "competitors", "patterns", "positioning_gaps", "audience_profile"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 3 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": { "type": "object" },
+    "competitors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "tier", "source"],
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": ["string", "null"] },
+          "tier": { "type": "string", "enum": ["direct", "aspirational", "adjacent"] },
+          "design_notes": { "type": "string" },
+          "messaging_themes": { "type": "array", "items": { "type": "string" } },
+          "features": { "type": "array", "items": { "type": "string" } },
+          "screenshot_ref": { "type": ["string", "null"] },
+          "source": { "type": "string", "enum": ["auto", "manual"] }
+        }
+      }
+    },
+    "patterns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table_stakes", "conventions", "cliches_to_avoid"],
+      "properties": {
+        "table_stakes": { "type": "array", "items": { "type": "string" } },
+        "conventions": { "type": "array", "items": { "type": "string" } },
+        "cliches_to_avoid": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "positioning_gaps": { "type": "array", "items": { "type": "string" } },
+    "audience_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["demographics", "sophistication", "decision_drivers", "objections"],
+      "properties": {
+        "demographics": { "type": "string" },
+        "sophistication": { "type": "string", "enum": ["low", "medium", "high"] },
+        "decision_drivers": { "type": "array", "items": { "type": "string" } },
+        "objections": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

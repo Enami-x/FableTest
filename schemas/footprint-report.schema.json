@@ -1,0 +1,79 @@
+{
+  "title": "footprint-report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "client", "web_presence", "socials", "reviews", "gaps", "scan_meta"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": { "type": "object" },
+    "client": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "domain", "industry_guess"],
+      "properties": {
+        "name": { "type": "string" },
+        "domain": { "type": ["string", "null"] },
+        "contacts": { "type": "array", "items": { "type": "string" } },
+        "industry_guess": { "type": "string" },
+        "location": { "type": ["string", "null"] }
+      }
+    },
+    "web_presence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_site_url", "tech_stack", "page_inventory"],
+      "properties": {
+        "current_site_url": { "type": ["string", "null"] },
+        "tech_stack": { "type": "array", "items": { "type": "string" } },
+        "page_inventory": { "type": "array", "items": { "type": "string" } },
+        "performance_score": { "type": ["number", "null"], "minimum": 0 },
+        "seo_score": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "socials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "handle", "activity_level", "source"],
+        "properties": {
+          "platform": { "type": "string" },
+          "handle": { "type": "string" },
+          "follower_count": { "type": ["number", "null"] },
+          "activity_level": { "type": "string", "enum": ["none", "low", "medium", "high"] },
+          "tone_notes": { "type": "string" },
+          "source": { "type": "string", "enum": ["auto", "manual"] }
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["platform", "rating", "volume"],
+        "properties": {
+          "platform": { "type": "string" },
+          "rating": { "type": ["number", "null"], "minimum": 0 },
+          "volume": { "type": "number", "minimum": 0 },
+          "themes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "scan_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "sources_checked"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "sources_checked": { "type": "array", "items": { "type": "string" } },
+        "confidence_notes": { "type": "string" },
+        "manual_sources": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

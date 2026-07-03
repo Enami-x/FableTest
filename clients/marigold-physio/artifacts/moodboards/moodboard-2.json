@@ -1,0 +1,30 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 5,
+  "generated_at": "2026-07-04T09:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "option": 2,
+  "label": "Warm Marigold",
+  "spread_position": "balanced",
+  "tone_words": ["reassuring", "human", "expert"],
+  "rationale": "Occupies the positioning gap: a warm marigold/amber accent over a grounded deep green, humane serif headings. Reads as capable but approachable — between clinical and premium-aloof.",
+  "imagery_direction": ["candid patient-practitioner moments", "warm natural light", "hands-on care close-ups", "diverse ages including pre/postnatal"],
+  "board_html": "moodboard-2.html",
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#e5a13a", "600": "#c9852a", "50": "#fdf3e2" },
+      "accent": { "DEFAULT": "#1f5d4c", "600": "#174a3d" },
+      "ink": "#22312c",
+      "surface": "#fffdf8",
+      "muted": "#6b7a72"
+    },
+    "fontFamily": {
+      "heading": ["Fraunces", "Georgia", "serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3.25rem", "h2": "2rem" },
+    "borderRadius": { "DEFAULT": "0.75rem", "lg": "1.25rem" },
+    "spacing": { "section": "5.5rem" }
+  }
+}

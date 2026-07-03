@@ -1,0 +1,36 @@
+{
+  "title": "moodboard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "option", "label", "spread_position", "tone_words", "rationale", "imagery_direction", "tokens"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 5 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": {
+      "type": "object",
+      "required": ["designTokens"],
+      "properties": { "designTokens": { "type": "string" } }
+    },
+    "option": { "type": "number", "minimum": 1 },
+    "label": { "type": "string" },
+    "spread_position": { "type": "string", "enum": ["conventional", "balanced", "bold", "experimental"] },
+    "tone_words": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "rationale": { "type": "string" },
+    "imagery_direction": { "type": "array", "items": { "type": "string" } },
+    "board_html": { "type": ["string", "null"] },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["colors", "fontFamily", "fontSize", "borderRadius", "spacing"],
+      "properties": {
+        "colors": { "type": "object" },
+        "fontFamily": { "type": "object" },
+        "fontSize": { "type": "object" },
+        "borderRadius": { "type": "object" },
+        "spacing": { "type": "object" }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 5,
+  "generated_at": "2026-07-04T09:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "option": 1,
+  "label": "Clinical Calm",
+  "spread_position": "conventional",
+  "tone_words": ["trustworthy", "clean", "clinical"],
+  "rationale": "Safe healthcare-standard direction: cool teal + white, generous whitespace. Reassures the nervous first-timer but risks blending in with competitors.",
+  "imagery_direction": ["real practitioners mid-treatment", "bright airy clinic rooms", "no spine-model stock clichés"],
+  "board_html": "moodboard-1.html",
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#1f8a8a", "600": "#177575", "50": "#e9f6f6" },
+      "ink": "#12303a",
+      "surface": "#ffffff",
+      "muted": "#5b7079"
+    },
+    "fontFamily": {
+      "heading": ["Poppins", "sans-serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3rem", "h2": "1.875rem" },
+    "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem" },
+    "spacing": { "section": "5rem" }
+  }
+}

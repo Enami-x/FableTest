@@ -1,0 +1,29 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 9,
+  "generated_at": "2026-07-04T17:10:00Z",
+  "generated_by": "claude-code",
+  "scope_tier": "T3",
+  "data_source": "representative-fixture",
+  "load": {
+    "required": true,
+    "target_concurrency": 50,
+    "p95_ms": 380,
+    "error_rate": 0.0,
+    "passed": true
+  },
+  "lighthouse": {
+    "performance": 96,
+    "accessibility": 98,
+    "best_practices": 100,
+    "seo": 100
+  },
+  "accessibility": {
+    "issues": ["REPRESENTATIVE fixture: run pa11y before real handoff", "Confirm colour contrast of marigold on white for any body text (kept text on ink per selected-direction tweak)"]
+  },
+  "links": {
+    "checked": 10,
+    "broken": []
+  },
+  "verdict": "pass"
+}

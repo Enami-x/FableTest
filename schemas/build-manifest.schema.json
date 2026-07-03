@@ -1,0 +1,51 @@
+{
+  "title": "build-manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "scope_tier", "stack", "staging_url", "components", "integrations", "env_vars", "known_limitations"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 7 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": {
+      "type": "object",
+      "required": ["scopeTiers", "blockTypes", "designTokens"],
+      "properties": {
+        "scopeTiers": { "type": "string" },
+        "blockTypes": { "type": "string" },
+        "designTokens": { "type": "string" }
+      }
+    },
+    "scope_tier": { "type": "string", "enumFromVocab": "scopeTiers" },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frontend", "styling", "hosting_target"],
+      "properties": {
+        "frontend": { "type": "string" },
+        "styling": { "type": "string" },
+        "backend": { "type": ["string", "null"] },
+        "cms": { "type": ["string", "null"] },
+        "hosting_target": { "type": "string" }
+      }
+    },
+    "staging_url": { "type": ["string", "null"] },
+    "site_dir": { "type": "string" },
+    "components": { "type": "array", "items": { "type": "string" } },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "purpose"],
+        "properties": {
+          "name": { "type": "string" },
+          "purpose": { "type": "string" }
+        }
+      }
+    },
+    "env_vars": { "type": "array", "items": { "type": "string" } },
+    "known_limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

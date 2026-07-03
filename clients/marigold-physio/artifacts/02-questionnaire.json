@@ -1,0 +1,58 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 2,
+  "generated_at": "2026-07-03T10:05:00Z",
+  "generated_by": "claude-code",
+  "questions": [
+    {
+      "id": "q-goals",
+      "text": "What does a successful new website do for the clinic in the next 12 months — more bookings, higher-value services, or something else?",
+      "rationale": "Anchors positioning and the primary conversion goal.",
+      "addresses_gap": null,
+      "kind": "core"
+    },
+    {
+      "id": "q-booking",
+      "text": "Reviews mention the current booking flow is hard on mobile. Walk us through how a patient books today and where it breaks down.",
+      "rationale": "Directly targets the top recurring review complaint and informs the T3 booking integration.",
+      "addresses_gap": "Wix Bookings flow is clunky on mobile",
+      "kind": "generated"
+    },
+    {
+      "id": "q-services",
+      "text": "Which services drive the most revenue, and which do you want to grow? Should each have its own page?",
+      "rationale": "Drives sitemap + SEO pages the scan flagged as missing.",
+      "addresses_gap": "No dedicated pages per service",
+      "kind": "generated"
+    },
+    {
+      "id": "q-pricing",
+      "text": "Are you willing to show pricing publicly? Patients ask pre-call and reviews note its absence.",
+      "rationale": "Resolves a discovery-blocking gap and a pricing block decision.",
+      "addresses_gap": "No visible pricing",
+      "kind": "generated"
+    },
+    {
+      "id": "q-voice",
+      "text": "Pick three words for how the clinic should sound to a nervous first-time patient.",
+      "rationale": "Seeds brand_voice for mood boards and copy.",
+      "addresses_gap": null,
+      "kind": "core"
+    },
+    {
+      "id": "q-content",
+      "text": "Do you have practitioner bios, treatment photos, and consent to use patient testimonials?",
+      "rationale": "Sets content_ownership (client-supplied vs. we-produce).",
+      "addresses_gap": null,
+      "kind": "core"
+    }
+  ],
+  "call_agenda": [
+    { "topic": "Goals & primary conversion", "probe": "live" },
+    { "topic": "Booking pain points & preferred system", "probe": "live" },
+    { "topic": "Service list & revenue priority", "probe": "form" },
+    { "topic": "Pricing transparency", "probe": "live" },
+    { "topic": "Brand voice words", "probe": "form" },
+    { "topic": "Existing content & testimonial consent", "probe": "form" }
+  ]
+}

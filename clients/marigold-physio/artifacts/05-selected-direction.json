@@ -1,0 +1,29 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 5,
+  "generated_at": "2026-07-04T11:15:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "selected_option": 2,
+  "tweaks": [
+    "Nudge marigold slightly less saturated for AA contrast on white (#e5a13a → keep text on ink, not brand)",
+    "Use accent green for primary buttons; marigold for highlights only"
+  ],
+  "imagery_direction": ["candid patient-practitioner moments", "warm natural light", "hands-on care close-ups", "diverse ages including pre/postnatal"],
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#e5a13a", "600": "#c9852a", "50": "#fdf3e2" },
+      "accent": { "DEFAULT": "#1f5d4c", "600": "#174a3d" },
+      "ink": "#22312c",
+      "surface": "#fffdf8",
+      "muted": "#6b7a72"
+    },
+    "fontFamily": {
+      "heading": ["Fraunces", "Georgia", "serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3.25rem", "h2": "2rem" },
+    "borderRadius": { "DEFAULT": "0.75rem", "lg": "1.25rem" },
+    "spacing": { "section": "5.5rem" }
+  }
+}

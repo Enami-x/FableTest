@@ -1,0 +1,42 @@
+{
+  "title": "predeploy-review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "verdict", "checklist", "punch_list"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 8 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": { "type": "object" },
+    "verdict": { "type": "string", "enum": ["approved", "changes-requested", "blocked"] },
+    "checklist": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "result"],
+        "properties": {
+          "item": { "type": "string" },
+          "result": { "type": "string", "enum": ["pass", "fail", "n/a"] },
+          "notes": { "type": "string" },
+          "evidence": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "punch_list": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "status": { "type": "string", "enum": ["open", "fixed", "wontfix"] }
+        }
+      }
+    }
+  }
+}

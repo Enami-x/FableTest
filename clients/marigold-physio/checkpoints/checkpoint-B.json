@@ -1,0 +1,22 @@
+{
+  "client_slug": "marigold-physio",
+  "checkpoint": "B",
+  "status": "approved",
+  "decided_at": "2026-07-03T17:19:41.774Z",
+  "approver": "subs@pyrosynergy.com",
+  "notes": "Re-approved after copy voice-note tweak",
+  "reviewed_artifacts": [
+    {
+      "path": "artifacts/05-selected-direction.json",
+      "sha256": "49fc0390c0c2c61d2cbc16b7f6ea1fc745492b2511788440bfcaf937467eaa16"
+    },
+    {
+      "path": "artifacts/06-copy-deck.json",
+      "sha256": "65a0aab77e3bf9a22a9a6671a1910b7d3b359da565454f0acb0e72f7af7b909e"
+    },
+    {
+      "path": "artifacts/06-build-brief.json",
+      "sha256": "1ee65cf0c2bbc3f6b92136be71c8c12ea3244688b52b926ae3c703dbd0da2548"
+    }
+  ]
+}

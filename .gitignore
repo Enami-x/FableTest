@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Per-client secrets — never committed (see decisions/README.md secrets/env note)
+.env
+clients/**/.env
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

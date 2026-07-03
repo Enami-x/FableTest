@@ -1,0 +1,31 @@
+{
+  "title": "direction-inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "audience_profile", "positioning_angle", "brand_voice_guardrails", "scope_tier", "content_inventory"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 4 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": {
+      "type": "object",
+      "required": ["scopeTiers"],
+      "properties": { "scopeTiers": { "type": "string" } }
+    },
+    "audience_profile": { "type": "object" },
+    "positioning_angle": { "type": "string" },
+    "brand_voice_guardrails": { "type": "array", "items": { "type": "string" } },
+    "scope_tier": { "type": "string", "enumFromVocab": "scopeTiers" },
+    "content_inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exists", "to_write"],
+      "properties": {
+        "exists": { "type": "array", "items": { "type": "string" } },
+        "to_write": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "checkpoint_edits": { "type": "array", "items": { "type": "string" } }
+  }
+}

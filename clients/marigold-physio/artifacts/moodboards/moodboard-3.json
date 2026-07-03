@@ -1,0 +1,29 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 5,
+  "generated_at": "2026-07-04T09:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "option": 3,
+  "label": "Sport Bold",
+  "spread_position": "bold",
+  "tone_words": ["energetic", "confident", "modern"],
+  "rationale": "Athletic, high-contrast direction: near-black ink with an electric lime accent, tight geometric sans. Leans into the sports-injury segment; strongest differentiation but least reassuring for nervous post-op patients.",
+  "imagery_direction": ["dynamic movement and rehab in action", "high-contrast duotone", "bold typographic overlays"],
+  "board_html": "moodboard-3.html",
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#c6f24e", "600": "#a6d02f", "50": "#f6fce1" },
+      "ink": "#0e1116",
+      "surface": "#ffffff",
+      "muted": "#5a626e"
+    },
+    "fontFamily": {
+      "heading": ["Space Grotesk", "sans-serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3.75rem", "h2": "2.25rem" },
+    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem" },
+    "spacing": { "section": "6rem" }
+  }
+}

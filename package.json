@@ -1,0 +1,22 @@
+{
+  "name": "pyrosynergy-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-only client onboarding-to-website pipeline. Scripts + Claude Code skills over a per-client file workspace. The pipeline tool itself has no frontend/backend/deployment (see PLAN.md).",
+  "bin": {
+    "psyn": "./scripts/psyn.mjs"
+  },
+  "scripts": {
+    "new-client": "node scripts/new-client.mjs",
+    "validate": "node scripts/validate-artifact.mjs",
+    "status": "node scripts/pipeline-status.mjs",
+    "approve": "node scripts/checkpoint-approve.mjs",
+    "test:pipeline": "node scripts/selftest.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

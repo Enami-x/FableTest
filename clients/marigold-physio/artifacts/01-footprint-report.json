@@ -1,0 +1,65 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 1,
+  "generated_at": "2026-07-03T09:12:00Z",
+  "generated_by": "claude-code",
+  "client": {
+    "name": "Marigold Physiotherapy",
+    "domain": "marigoldphysio.co.uk",
+    "contacts": ["hello@marigoldphysio.co.uk", "+44 20 7946 0321"],
+    "industry_guess": "Physiotherapy / musculoskeletal clinic",
+    "location": "Islington, London, UK"
+  },
+  "web_presence": {
+    "current_site_url": "https://marigoldphysio.co.uk",
+    "tech_stack": ["Wix", "Wix Bookings"],
+    "page_inventory": ["/", "/about", "/services", "/contact"],
+    "performance_score": 41,
+    "seo_score": 58
+  },
+  "socials": [
+    {
+      "platform": "Instagram",
+      "handle": "@marigoldphysio",
+      "follower_count": 1840,
+      "activity_level": "medium",
+      "tone_notes": "Warm, education-led reels on posture and recovery; inconsistent posting cadence.",
+      "source": "manual"
+    },
+    {
+      "platform": "Google Business Profile",
+      "handle": "Marigold Physiotherapy",
+      "follower_count": null,
+      "activity_level": "high",
+      "tone_notes": "Actively responds to reviews; primary discovery channel.",
+      "source": "auto"
+    }
+  ],
+  "reviews": [
+    {
+      "platform": "Google",
+      "rating": 4.8,
+      "volume": 127,
+      "themes": ["friendly practitioners", "hard to book online", "parking difficult"]
+    },
+    {
+      "platform": "Trustpilot",
+      "rating": 4.6,
+      "volume": 19,
+      "themes": ["effective treatment", "clear explanations"]
+    }
+  ],
+  "gaps": [
+    "Wix Bookings flow is clunky on mobile — repeated 'hard to book' review theme",
+    "Slow current site (Lighthouse perf 41) hurts mobile conversion",
+    "No dedicated pages per service (sports injury, post-op, women's health) for SEO",
+    "No visible pricing — a recurring pre-call question",
+    "Thin/absent privacy + cookie pages (GDPR exposure)"
+  ],
+  "scan_meta": {
+    "date": "2026-07-03",
+    "sources_checked": ["marigoldphysio.co.uk", "Google Business Profile", "Trustpilot", "Google SERP"],
+    "confidence_notes": "SYNTHETIC TEST FIXTURE — not a real scan. Represents Stage 1 output shape for pipeline verification.",
+    "manual_sources": ["Instagram (@marigoldphysio) — gathered manually per source policy"]
+  }
+}

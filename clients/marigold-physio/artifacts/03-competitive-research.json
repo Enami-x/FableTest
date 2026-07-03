@@ -1,0 +1,54 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 3,
+  "generated_at": "2026-07-03T16:20:00Z",
+  "generated_by": "claude-code",
+  "competitors": [
+    {
+      "name": "Angel Physio & Sports",
+      "url": "https://example-angelphysio.co.uk",
+      "tier": "direct",
+      "design_notes": "Clean but generic Squarespace template; strong per-service pages; booking via Cliniko.",
+      "messaging_themes": ["get back to sport", "evidence-based", "same-week appointments"],
+      "features": ["online booking", "per-service pages", "pricing table", "team bios"],
+      "screenshot_ref": null,
+      "source": "auto"
+    },
+    {
+      "name": "Highbury Rehab Clinic",
+      "url": "https://example-highburyrehab.co.uk",
+      "tier": "direct",
+      "design_notes": "Dated design, no mobile booking; ranks well locally on content.",
+      "messaging_themes": ["trusted since 2004", "consultant-led"],
+      "features": ["blog", "contact form only", "no visible pricing"],
+      "screenshot_ref": null,
+      "source": "auto"
+    },
+    {
+      "name": "Ten Health & Fitness",
+      "url": "https://example-ten.co.uk",
+      "tier": "aspirational",
+      "design_notes": "Premium brand, bold photography, polished booking UX; multi-site.",
+      "messaging_themes": ["premium", "integrated wellbeing", "expert team"],
+      "features": ["slick booking", "memberships", "class schedules", "strong brand"],
+      "screenshot_ref": null,
+      "source": "manual"
+    }
+  ],
+  "patterns": {
+    "table_stakes": ["online booking", "per-service pages", "team bios", "Google reviews on page"],
+    "conventions": ["hero with a 'book now' CTA", "trust badges (HCPC, CSP)", "FAQ on pricing/insurance"],
+    "cliches_to_avoid": ["stock photo of a spine model", "generic 'your journey to recovery' hero", "faceless corporate blue"]
+  },
+  "positioning_gaps": [
+    "No direct competitor combines transparent pricing + genuinely good mobile booking",
+    "Women's health (pre/postnatal) rehab is under-served locally",
+    "Warm, human tone is an opening — competitors are either clinical or premium-aloof"
+  ],
+  "audience_profile": {
+    "demographics": "Active adults 28–55, North London, mix of self-pay and referred; mobile-first researchers.",
+    "sophistication": "medium",
+    "decision_drivers": ["can I book quickly", "will they fix my specific problem", "credibility/qualifications", "clear price"],
+    "objections": ["is it worth the cost vs NHS wait", "will I have to phone during work", "is parking/access ok"]
+  }
+}

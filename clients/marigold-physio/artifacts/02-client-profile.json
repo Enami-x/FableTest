@@ -1,0 +1,31 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 2,
+  "generated_at": "2026-07-03T14:40:00Z",
+  "generated_by": "claude-code",
+  "goals": [
+    "Increase online bookings, especially self-pay sports-injury and post-op rehab",
+    "Reduce phone-tag by making booking work on mobile",
+    "Rank for 'physiotherapy Islington' and per-service terms"
+  ],
+  "audience": {
+    "description": "Active adults 28–55 in North London with a specific injury or post-surgical rehab need, plus GP/consultant referrals.",
+    "segments": ["sports-injury self-pay", "post-op rehab", "women's health (pre/postnatal)", "referrers"]
+  },
+  "brand_voice": ["reassuring", "expert", "down-to-earth"],
+  "scope_signal": {
+    "budget_band": "medium",
+    "suggested_tier": "T3"
+  },
+  "stated_competitors": ["Angel Physio & Sports", "Highbury Rehab Clinic", "Ten Health & Fitness"],
+  "must_have_features": [
+    "Online booking that works on mobile",
+    "Per-service pages",
+    "Transparent pricing",
+    "GDPR-compliant privacy & cookie pages"
+  ],
+  "content_ownership": {
+    "client_supplies": ["practitioner bios", "clinic photos", "logo"],
+    "we_produce": ["all page copy", "SEO metadata", "legal pages from templates", "service descriptions"]
+  }
+}

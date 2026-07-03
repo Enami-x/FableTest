@@ -1,0 +1,32 @@
+{
+  "title": "selected-direction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "selected_option", "tokens", "imagery_direction"],
+  "properties": {
+    "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "stage": { "const": 5 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },
+    "vocabVersions": {
+      "type": "object",
+      "required": ["designTokens"],
+      "properties": { "designTokens": { "type": "string" } }
+    },
+    "selected_option": { "type": "number", "minimum": 1 },
+    "tweaks": { "type": "array", "items": { "type": "string" } },
+    "imagery_direction": { "type": "array", "items": { "type": "string" } },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["colors", "fontFamily", "fontSize", "borderRadius", "spacing"],
+      "properties": {
+        "colors": { "type": "object" },
+        "fontFamily": { "type": "object" },
+        "fontSize": { "type": "object" },
+        "borderRadius": { "type": "object" },
+        "spacing": { "type": "object" }
+      }
+    }
+  }
+}

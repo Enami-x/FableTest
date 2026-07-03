@@ -1,0 +1,19 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 8,
+  "generated_at": "2026-07-04T16:00:00Z",
+  "generated_by": "claude-code",
+  "verdict": "approved",
+  "checklist": [
+    { "item": "Brief conformance: every copy-deck page rendered", "result": "pass", "notes": "9/9 pages built from build-brief.", "evidence": "07-build-manifest.json" },
+    { "item": "Copy accuracy vs approved deck", "result": "pass", "notes": "Headings/CTAs match 06-copy-deck.json 1:1.", "evidence": null },
+    { "item": "Internal links resolve", "result": "pass", "notes": "linkcheck: 10 checked, 0 broken.", "evidence": "scripts/linkcheck.mjs" },
+    { "item": "Responsive desktop + mobile", "result": "pass", "notes": "REPRESENTATIVE — single-column layout, viewport meta present; not device-lab tested in this environment.", "evidence": null },
+    { "item": "Booking + contact-form wired", "result": "n/a", "notes": "Declared T3 integrations (Cal.com, Worker) — not wired in the test build; flagged in manifest known_limitations.", "evidence": "07-build-manifest.json" },
+    { "item": "Legal pages present and non-placeholder", "result": "pass", "notes": "Privacy/Terms/Cookies present as template-unreviewed (not placeholder). Still require human/lawyer sign-off per Open Decision #30.", "evidence": "06-copy-deck.json legal_pages[]" }
+  ],
+  "punch_list": [
+    { "id": "PL-1", "description": "Wire Cal.com booking + contact-form Worker before production.", "status": "open" },
+    { "id": "PL-2", "description": "Human/lawyer review of UK GDPR privacy + PECR cookie pages.", "status": "open" }
+  ]
+}
