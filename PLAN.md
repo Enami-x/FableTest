@@ -258,7 +258,7 @@ Together, `selected-direction.json` + `copy-deck.json` + scope tier = **`build-b
 - `build-manifest.json` (stack, integrations, env/secrets list, CMS access if any) with `staging_urls[]` keyed by wave — one preview per wave, not a single staging URL
 - `deployment-waves.json`, updated with per-wave status as waves build, ship, or get descoped
 - Content mapped 1:1 from copy-deck blocks → components, so copy edits after review can be re-applied mechanically
-- `docs_fragment` (per wave): internal (stack, component map, integration details, env vars, wave deployment log) + client (site guide: page inventory, how each feature works, third-party service logins, CMS instructions if applicable)
+- `docs_fragment` (per wave): internal (stack, component map, integration details, env vars, wave deployment log) + client (site guide: page inventory, how each feature works, third-party service logins, CMS instructions if applicable) + *optional* client-facing **wave update note** (what just went live, what's next, link) if waves are client-visible (#45)
 
 ### Human checkpoint
 No mid-build gate *within* a wave (the brief and wave plan were approved at B); each wave's output is gated at its own Checkpoint C pass before that wave deploys. The old idea of an optional early-staging interim check for T3/T4 is largely superseded: wave 1 *is* the early check — and it ships to production rather than sitting on staging.
@@ -266,6 +266,7 @@ No mid-build gate *within* a wave (the brief and wave plan were approved at B); 
 ### Open questions / tradeoffs
 - **One base stack + tiers, or stack-per-project?** A single template repo (e.g., Astro/Next + component library keyed to the block vocabulary) makes AI builds reliable and cheap; per-project freedom fits odd clients but kills repeatability. This is the biggest build decision.
 - **Wave granularity (Open Decision #43):** how many waves per tier, and what's the minimum viable wave — is a single page enough, or must each wave be a coherent user journey?
+- **Per-wave completeness standard:** if waves are client-visible (#45), each wave must render a coherent, navigable site — no dead links, no placeholder nav. Define what "visually complete for its scope" means per wave.
 - **"Backend where feasible":** define it per tier — integrate SaaS (Cal.com, Snipcart, Stripe Payment Links) vs. build custom? Where's the line where you decline/scope separately?
 - **CMS or not:** do clients get editing ability (adds CMS choice + training to handoff) or is post-launch editing a service?
 - **Who owns hosting accounts** — agency-owned (simpler ops, you're a dependency) vs. client-owned (cleaner handoff, messier setup)?
@@ -420,6 +421,8 @@ The site does not deploy once at the end — it deploys to production **incremen
 
 **Production URL strategy.** The production URL is live from wave 1: deploy to the production domain, or a temporary subdomain if DNS isn't transferred yet (with a recorded redirect plan for when it is). Subsequent waves are **additive** — new pages/routes appear; existing ones may be enhanced (wave 1's static hero gains wave 3's dynamic booking widget). Rollback is **per-wave**: if wave 3 breaks something, roll back to the wave-2 state while fixing, without taking down waves 1–2.
 
+**Wave visibility.** Whether each wave is communicated to the client as a visible milestone or remains an internal deployment detail is an open decision (#45) with tier-dependent implications — and it constrains wave composition directly: client-visible waves must each look finished (no dead nav links, no "coming soon"), while internal waves can ship as small and scrappy as is useful. See Open Decisions.
+
 **The tradeoff, stated plainly:** N waves means N Checkpoint C review cycles instead of one. Each cycle is smaller and its blast radius is a fraction of a monolithic review, but the coordination overhead is real — which is why T1 defaults to 1–2 waves, not 4. Wave granularity, the minimum viable wave, and per-wave approval staleness are Open Decision #43.
 
 ## Documentation Tracks (docs are a pipeline output, not an afterthought)
@@ -443,6 +446,8 @@ Every stage produces a **documentation fragment** as part of its normal output (
 | 7. Build (per wave) | Stack, component map, integration details, env vars, wave deployment log | Site guide: page inventory, how each feature works, third-party logins, CMS instructions |
 | 8. Pre-deploy review | Checkpoint C results per wave, punch-list items + resolutions | — |
 | 9. Stress test + handoff | QA results, performance baselines, known limitations | Maintenance: who to contact, what's monitored, domain/service renewal dates |
+
+**Per-wave client updates (conditional).** If waves are client-visible (Open Decision #45 — option (a), or (c) at T3/T4), each wave deploy is accompanied by a brief client-facing update (email or message): what just went live, what's coming next, and a link. This is not a new document — it's a micro-fragment generated from `deployment-waves.json` status fields, an optional output of the Stage 7 docs fragment. A human sends it, same rule as the handoff email.
 
 **Assembly.** After each stage, the stage skill appends its fragment to the track file(s); raw fragments can optionally be kept in `docs/fragments/` so a re-run can regenerate one stage's fragment without hand-editing the assembled doc. At handoff, Stage 9 runs a final pass over the client guide: table of contents, placeholder references between fragments resolved, consistent formatting, then conversion to the handoff format (PDF and/or a clean HTML page the client can bookmark). The internal record gets a closing summary (timeline, budget vs. actual, lessons learned) and is archived with the client folder. Skeletons live in `templates/docs/project-record-template.md` and `templates/docs/client-guide-template.md`.
 
@@ -588,3 +593,11 @@ Consolidated from all stages — work through these one at a time. Roughly order
 42. Secure credential transfer method at handoff (Stage 9).
 43. **Wave granularity per tier** (Stages 7–8): how many waves per tier, and what's the minimum viable wave — is a single page enough, or must each wave be a coherent user journey? Includes per-wave approval staleness: later waves touch shared surfaces (nav, layout, tokens), so when does that re-arm an earlier wave's Checkpoint C? (Couples with #7 and #36.)
 44. **Client guide format & depth** (Stage 9 / Documentation Tracks): (a) functional reference doc assuming technical comfort, (b) friendly walkthrough with screenshots — more effort, better for non-technical clients, or (c) tiered by scope tier (T1 gets a one-pager, T3/T4 a full guide)? And does the guide get a branded cover page matching the site's visual identity, or stay a plain functional doc?
+
+### Wave Visibility & Client Communication (Layer 3)
+45. **Are deployment waves client-visible milestones, or internal implementation detail?** This constrains wave composition directly and couples with #6 (client touchpoints) and #43 (wave granularity):
+    - **(a) Client-visible milestones.** Each wave is communicated to the client as a deliverable ("your homepage is live this week, booking flow next week"). Pro: builds trust, gives the client something concrete early, creates natural feedback moments. Con: every wave must look finished — no dead nav links, no placeholder sections, no "coming soon" — which constrains wave composition and may force larger waves than technically necessary. Also sets a cadence expectation the client may hold you to.
+    - **(b) Internal implementation detail.** The client gets a single "your site is live" moment at the end. Pro: waves can be as small and scrappy as useful (ship a hero section alone to test deployment, even if it's not a coherent page yet); no per-wave expectation management. Con: loses the early-trust benefit, and the client still sees nothing until the end — one of the problems waves were supposed to solve.
+    - **(c) Tier-dependent.** T1/T2: waves are internal — the site is small enough that the gap between wave 1 and final is days, not weeks, so there's little benefit to client-facing waves. T3/T4: waves are client-facing milestones, because the build takes long enough that radio silence is a real risk.
+
+    **Recommendation (to confirm on pilot): (c), tier-dependent.** The pilot client tests whichever branch their tier falls into. If (a) or (c) is confirmed, each wave deploy also emits a brief client-facing update note generated from `deployment-waves.json` status fields (see Documentation Tracks).
