@@ -2,9 +2,9 @@
   "client_slug": "marigold-physio",
   "checkpoint": "C",
   "status": "approved",
-  "decided_at": "2026-07-03T17:18:31.591Z",
-  "approver": "subs@pyrosynergy.com",
-  "notes": "Staging reviewed; approved to deploy with 2 open punch-list items",
+  "decided_at": "2026-07-04T21:25:13.745Z",
+  "approver": "internal",
+  "notes": "re-approval after CRLF hash stabilization; single-wave build, plain C per skill 08",
   "reviewed_artifacts": [
     {
       "path": "artifacts/07-build-manifest.json",

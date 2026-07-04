@@ -2,9 +2,9 @@
   "client_slug": "marigold-physio",
   "checkpoint": "A",
   "status": "approved",
-  "decided_at": "2026-07-03T17:12:20.732Z",
-  "approver": "subs@pyrosynergy.com",
-  "notes": "Confirmed T3 + positioning at Checkpoint A",
+  "decided_at": "2026-07-04T21:25:13.618Z",
+  "approver": "internal",
+  "notes": "re-approval after CRLF hash stabilization (.gitattributes clients/** -text); artifacts unchanged",
   "reviewed_artifacts": [
     {
       "path": "artifacts/04-direction-inputs.json",

@@ -1,0 +1,6 @@
+# Client workspaces must be byte-stable across checkouts: checkpoint approvals
+# record sha256 hashes of artifact files (scripts/lib/checkpoint.mjs), and any
+# line-ending conversion at checkout makes every approved gate look STALE on a
+# clean clone. No text conversion inside clients/ — store and check out as-is.
+# The rest of the repo keeps normal git text handling.
+clients/** -text
