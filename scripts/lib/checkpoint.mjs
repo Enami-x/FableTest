@@ -9,9 +9,15 @@ import { paths, artifactPath } from "./client-paths.mjs";
 import { currentVersions } from "./vocab.mjs";
 
 // Which artifacts each hard gate reviews (relative filenames under artifacts/).
+// B includes the deployment wave plan; C fires once PER WAVE (see PLAN.md
+// "Staged Deployment Model") — pass a wave id to recordApproval for wave gates.
 export const CHECKPOINT_GATES = {
   A: ["04-direction-inputs.json"],
-  B: ["05-selected-direction.json", "06-copy-deck.json", "06-build-brief.json"],
+  B: ["05-selected-direction.json", "06-copy-deck.json", "06-build-brief.json", "06-deployment-waves.json"],
+  // C deliberately hashes only the manifest: the wave plan's status fields are
+  // updated as each wave ships, and hashing it here would re-arm every earlier
+  // wave's approval on every deploy. Per-wave staleness granularity is Open
+  // Decision #43 in PLAN.md.
   C: ["07-build-manifest.json"],
 };
 
@@ -19,17 +25,21 @@ export function sha256File(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
-export function recordApproval(slug, checkpoint, approver, notes = "") {
+export function recordApproval(slug, checkpoint, approver, notes = "", wave = null) {
   const files = CHECKPOINT_GATES[checkpoint];
   if (!files) throw new Error(`Unknown checkpoint "${checkpoint}"`);
+  if (wave && checkpoint !== "C") throw new Error(`Only Checkpoint C is per-wave (got ${checkpoint} + ${wave})`);
+  if (wave && !/^wave-[0-9]+$/.test(wave)) throw new Error(`Bad wave id "${wave}" (expected wave-N)`);
+  const gateName = wave ? `${checkpoint} (${wave})` : checkpoint;
   const reviewed_artifacts = files.map((file) => {
     const p = artifactPath(slug, file);
-    if (!existsSync(p)) throw new Error(`Cannot approve ${checkpoint}: missing ${file}`);
+    if (!existsSync(p)) throw new Error(`Cannot approve ${gateName}: missing ${file}`);
     return { path: `artifacts/${file}`, sha256: sha256File(p) };
   });
   const record = {
     client_slug: slug,
     checkpoint,
+    ...(wave ? { wave } : {}),
     status: "approved",
     decided_at: new Date().toISOString(),
     approver,
@@ -38,7 +48,8 @@ export function recordApproval(slug, checkpoint, approver, notes = "") {
   };
   const dir = paths(slug).checkpoints;
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, `checkpoint-${checkpoint}.json`), JSON.stringify(record, null, 2) + "\n");
+  const filename = wave ? `checkpoint-${checkpoint}-${wave}.json` : `checkpoint-${checkpoint}.json`;
+  writeFileSync(join(dir, filename), JSON.stringify(record, null, 2) + "\n");
   return record;
 }
 
@@ -46,7 +57,7 @@ export function loadCheckpoints(slug) {
   const dir = paths(slug).checkpoints;
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
-    .filter((f) => /^checkpoint-[ABC]\.json$/.test(f))
+    .filter((f) => /^checkpoint-[ABC](-wave-[0-9]+)?\.json$/.test(f))
     .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
 }
 
@@ -63,6 +74,7 @@ export function checkStaleness(slug) {
     }
     return {
       checkpoint: cp.checkpoint,
+      wave: cp.wave || null,
       status: drifted.length ? "stale" : cp.status,
       drifted,
     };

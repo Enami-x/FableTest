@@ -11,6 +11,7 @@ description: Stage 6 — write sitemap + page-by-page copy matched to brand voic
 - `artifacts/06-copy-deck.json` → schema `copy-deck`
 - `artifacts/06-copy-deck.md` (readable per-page render for review)
 - `artifacts/06-build-brief.json` → schema `build-brief` (selected-direction + copy-deck + tier)
+- `artifacts/06-deployment-waves.json` → schema `deployment-waves` (proposed wave plan, reviewed at B)
 
 ## Steps
 1. Build the `pages[]` sitemap for the scope tier. Each page has ordered `blocks[]`
@@ -25,10 +26,23 @@ description: Stage 6 — write sitemap + page-by-page copy matched to brand voic
 4. Stamp `vocabVersions.blockTypes` + `.scopeTiers`. Validate the copy deck.
 5. Assemble `06-build-brief.json` = `{ scope_tier, design:{tokens,imagery_direction},
    copy:{pages,voice_notes,legal_pages} }`, stamping all three vocab versions. Validate.
+6. **Propose the deployment wave plan** — draft `06-deployment-waves.json` mechanically
+   from the sitemap + tier (defaults: T1 1–2 waves, T2 2–3, T3 3–4, T4 4+ — see PLAN.md
+   "Staged Deployment Model"). Each wave = pages + components + integrations +
+   `depends_on`; include `production_url_strategy` (production domain vs. temporary
+   subdomain + redirect plan). Validate:
+   `node scripts/validate-artifact.mjs <slug> 06-deployment-waves.json`.
+7. **Docs:** append the internal fragment (approved sitemap, voice/tone guidelines,
+   SEO targets) to `docs/project-record.md`, and the **content guide fragment** (how
+   copy is structured, voice do/don't list, where editable content lives) to
+   `docs/client-guide.md`.
 
 ## ✋ Checkpoint B (hard gate, internal — pre-build)
-Review the full build brief: selected mood board + copy deck + sitemap + tier. Apply
-edits to `06-copy-deck.json` and re-assemble the brief before approving:
+Review the full build brief: selected mood board + copy deck + sitemap + tier + **the
+proposed wave plan** (reorder, merge, or split waves as needed — B approves how the
+site ships, not just what gets built). Checklist includes **docs coherence** (skim the
+fragments so far). Apply edits to `06-copy-deck.json` / `06-deployment-waves.json` and
+re-assemble the brief before approving:
 ```
 node scripts/checkpoint-approve.mjs <slug> B "<reviewer>" "notes"
 ```

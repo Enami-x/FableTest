@@ -21,6 +21,11 @@ description: Stage 5 — generate 3–4 mood board options (palette, type, image
 4. Validate each: `node scripts/validate-artifact.mjs <slug>` (validates all present).
 5. On selection, write `05-selected-direction.json` = chosen option's `tokens` +
    `imagery_direction` + `selected_option` + any `tweaks`. Validate it.
+6. **Docs:** append the internal fragment (which option was selected and why; rejected
+   options with reasons) to `docs/project-record.md`, and start `docs/client-guide.md`
+   (skeleton: `templates/docs/client-guide-template.md`) with the **brand guide
+   fragment** — colors with hex values, fonts, imagery style, tone words, written for
+   a non-designer.
 
 ## Human checkpoint
 Selection is required, but the formal hard gate is Checkpoint B (with copy). Reviewed

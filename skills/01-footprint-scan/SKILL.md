@@ -22,6 +22,10 @@ description: Stage 1 — pre-call digital footprint scan. Given a client's name/
 5. Write the JSON, stamp `generated_by` and `scan_meta.date`, then validate:
    `node scripts/validate-artifact.mjs <slug> 01-footprint-report.json`
 6. Also write `01-footprint-report.md` (human-readable) for the light async review.
+7. **Docs:** append the internal fragment (what was found, gaps identified, sources +
+   confidence) to `docs/project-record.md` under "Stage 1" (skeleton:
+   `templates/docs/project-record-template.md`; raw copy optionally in
+   `docs/fragments/stage-1-internal.md` for re-runs). See PLAN.md "Documentation Tracks".
 
 ## Source policy (hard split — never automate the right column)
 | Safe to automate | Always manual |

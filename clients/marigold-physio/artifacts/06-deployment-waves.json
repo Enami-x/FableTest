@@ -1,0 +1,31 @@
+{
+  "client_slug": "marigold-physio",
+  "stage": 6,
+  "generated_at": "2026-07-05T00:00:00.000Z",
+  "generated_by": "manual-fallback",
+  "vocabVersions": {
+    "scopeTiers": "1.0.0",
+    "blockTypes": "1.0.0"
+  },
+  "scope_tier": "T3",
+  "production_url_strategy": {
+    "mode": "temporary-subdomain",
+    "domain": "marigold-physio.pages.dev",
+    "redirect_plan": "Fixture client — no real DNS. A real T3 client would record the cutover plan to their production domain here."
+  },
+  "waves": [
+    {
+      "wave_id": "wave-1",
+      "label": "Full site (pre-wave worked example — built monolithically before the staged deployment model; a fresh T3 client would default to 3-4 waves)",
+      "pages": ["index", "about", "services", "pricing", "book", "contact", "privacy", "terms", "cookies"],
+      "components": ["hero", "feature-grid", "feature-split", "testimonial", "stats", "pricing", "faq", "cta-band", "team", "contact-form", "rich-text", "footer"],
+      "integrations": ["Cal.com", "Cloudflare Worker (contact form)"],
+      "deploy_target": "production",
+      "depends_on": null,
+      "status": "live",
+      "staging_url": null,
+      "descope_reason": null
+    }
+  ],
+  "post_launch_enhancements": []
+}

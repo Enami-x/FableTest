@@ -22,6 +22,8 @@ description: Stage 2 — auto-generate a tailored onboarding questionnaire + cal
    brand_voice keywords, `scope_signal.suggested_tier` (T1–T4), stated_competitors,
    must_have_features, and `content_ownership` (client supplies vs. we produce).
    Validate: `node scripts/validate-artifact.mjs <slug> 02-client-profile.json`.
+4. **Docs:** append the internal fragment (client's stated goals, key quotes from the
+   call/form, areas of ambiguity) to `docs/project-record.md` under "Stage 2".
 
 ## Human checkpoint
 Light async review of the questionnaire draft before it is sent/used (bad questions

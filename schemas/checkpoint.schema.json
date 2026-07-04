@@ -6,6 +6,7 @@
   "properties": {
     "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "checkpoint": { "type": "string", "enum": ["A", "B", "C"] },
+    "wave": { "type": "string", "pattern": "^wave-[0-9]+$" },
     "status": { "type": "string", "enum": ["approved", "changes-requested", "stale"] },
     "decided_at": { "type": "string", "format": "date-time" },
     "approver": { "type": "string" },

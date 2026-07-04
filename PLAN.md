@@ -2,7 +2,7 @@
 
 ## Overview
 
-An AI-driven pipeline that takes a new client from first contact to a deployed, stress-tested website. Each stage is run primarily by AI agents/tooling; internal humans review at three hard gates (after research findings, before build, before deployment). Artifacts flow between stages as structured data in a per-client workspace, so any stage can be re-run without redoing the ones before it.
+An AI-driven pipeline that takes a new client from first contact to a deployed, stress-tested website. Each stage is run primarily by AI agents/tooling; internal humans review at three hard gates (after research findings, before build, and before each deployment wave ships). Artifacts flow between stages as structured data in a per-client workspace, so any stage can be re-run without redoing the ones before it.
 
 **Guiding constraints:**
 - Lean/low-cost: prefer free tiers, open source, and tools already in hand (Claude Code / Claude API).
@@ -24,9 +24,16 @@ LAYER 2: DIRECTION SETTING
   6. Copywriting ──► ✋ CHECKPOINT B (build brief approval)
 
 LAYER 3: BUILD & QA
-  7. Website build
-  8. Pre-deploy review ──► ✋ CHECKPOINT C
-  9. Stress testing & handoff
+  7. Website build — in deployment waves (wave plan approved at B)
+  8. Pre-deploy review ──► ✋ CHECKPOINT C (fires PER WAVE;
+                              approved waves go live while later waves build)
+  9. Stress testing & handoff — QA after each wave;
+                              load test + handoff after the last wave
+
+DOCS (cross-cutting): every stage appends a fragment →
+  docs/project-record.md (internal, Stages 1–9)
+  docs/client-guide.md   (client-facing, Stages 5–9)
+  …assembled into the handoff docs at Stage 9
 ```
 
 ---
@@ -47,6 +54,7 @@ LAYER 3: BUILD & QA
 - `reviews[]`: platform, rating, volume, recurring themes
 - `gaps[]`: missing channels, inconsistencies, weaknesses
 - `scan_meta`: date, sources checked, confidence notes, which sources were gathered manually
+- `docs_fragment` (internal): summary of what was found, gaps identified, data sources + confidence — appended to `docs/project-record.md` (see Documentation Tracks under Tech Stack)
 
 ### Human checkpoint
 No hard gate. Light async review: a team member skims `footprint-report.md` for factual errors (wrong business, stale data) before the questionnaire is generated from it. Reviewed artifact: the markdown report.
@@ -76,7 +84,7 @@ No hard gate. Light async review: a team member skims `footprint-report.md` for 
 **Outputs:** a client-tailored onboarding questionnaire (skips what the scan already answered, digs into gaps and red flags) plus an internal call agenda highlighting what to probe live vs. what the form can capture.
 
 ### Data passed forward
-`questionnaire.json` (question set with rationale per question and mapping to which report gap it addresses) → after the call: `onboarding-answers.json` + `call-transcript.md` / `call-notes.md`. Combined into a `client-profile.json`: business goals, target audience, brand voice keywords, budget/scope signals, stated competitors, must-have features, content the client will supply vs. what we produce.
+`questionnaire.json` (question set with rationale per question and mapping to which report gap it addresses) → after the call: `onboarding-answers.json` + `call-transcript.md` / `call-notes.md`. Combined into a `client-profile.json`: business goals, target audience, brand voice keywords, budget/scope signals, stated competitors, must-have features, content the client will supply vs. what we produce. Plus a `docs_fragment` (internal): the client's stated goals, key quotes from the call/form, and areas of ambiguity.
 
 ### Human checkpoint
 Light async review: whoever runs the call skims the generated questionnaire and agenda before sending/using it — badly targeted questions damage credibility on the first call. Reviewed artifact: the questionnaire draft.
@@ -107,6 +115,7 @@ Light async review: whoever runs the call skims the generated questionnaire and 
 - `patterns`: table-stakes features in this niche, common design conventions, overused clichés to avoid
 - `positioning_gaps[]`: underserved angles the client could own
 - `audience_profile`: demographics, sophistication level, decision drivers, objections — the single source of truth for Stages 5–6
+- `docs_fragment` (internal): competitor landscape summary + positioning rationale
 
 ### Human checkpoint
 No separate gate — this stage's output is reviewed as part of Checkpoint A (Stage 4).
@@ -135,7 +144,7 @@ Competitor *websites* are safe to crawl and screenshot. Competitor *social prese
 **Outputs:** a concise internal deck/summary: who the client is, what they want, what the market looks like, recommended positioning angle, proposed **site scope tier**, and flagged risks (budget mismatch, unrealistic expectations, thin content).
 
 ### Data passed forward
-`findings-deck` (slides or structured markdown) + `direction-inputs.json` — the distilled subset Layer 2 consumes: audience profile, positioning angle, brand voice guardrails, scope tier, content inventory (what exists vs. what must be written), and any checkpoint edits.
+`findings-deck` (slides or structured markdown) + `direction-inputs.json` — the distilled subset Layer 2 consumes: audience profile, positioning angle, brand voice guardrails, scope tier, content inventory (what exists vs. what must be written), and any checkpoint edits. Plus a `docs_fragment` (internal): approved direction, scope-tier rationale, reviewer notes.
 
 ### Human checkpoint
 **✋ CHECKPOINT A — hard gate.** Internal team reviews the findings deck before any direction work starts. This is where humans correct AI misreads of the client, veto the positioning angle, and confirm the scope tier. Reviewed artifact: the findings deck. Corrections are written back into `direction-inputs.json` so downstream stages inherit the *reviewed* version, not the raw AI output.
@@ -174,7 +183,7 @@ Open question: are these fallbacks documented as ready-to-use templates from day
 **Outputs:** 3–4 distinct mood board options, each with: color palette, typography pairing, imagery style, layout references, tone words, and a one-paragraph rationale tying it to the audience. Options should span a deliberate range (e.g., safe-conventional → bold-differentiated), not four flavors of the same idea.
 
 ### Data passed forward
-Per option: `moodboard-{n}.json` — machine-readable **design tokens in Tailwind theme-extension format** (a `theme.extend`-shaped object: `colors`, `fontFamily`, `fontSize` scale, `borderRadius`, `spacing` feel, plus imagery-direction keywords as metadata) + a visual artifact (HTML page or image board) for human review. After selection: `selected-direction.json` = chosen option's tokens + any requested tweaks. Because the tokens are already a Tailwind fragment (or equivalently CSS custom properties), Stage 7 drops them into `tailwind.config` with **no translation step**.
+Per option: `moodboard-{n}.json` — machine-readable **design tokens in Tailwind theme-extension format** (a `theme.extend`-shaped object: `colors`, `fontFamily`, `fontSize` scale, `borderRadius`, `spacing` feel, plus imagery-direction keywords as metadata) + a visual artifact (HTML page or image board) for human review. After selection: `selected-direction.json` = chosen option's tokens + any requested tweaks. Because the tokens are already a Tailwind fragment (or equivalently CSS custom properties), Stage 7 drops them into `tailwind.config` with **no translation step**. Plus `docs_fragment`s: internal (which option was selected and why; rejected options with reasons) and the **first client-facing fragment** — a brand guide written for a non-designer: colors with hex values, fonts, imagery style, tone words.
 
 ### Human checkpoint
 Selection is required (someone must pick one), but the formal hard gate is Checkpoint B after copy — mood board choice and copy approval are reviewed together as the build brief. Reviewed artifact here: the 3–4 visual boards side by side.
@@ -206,11 +215,12 @@ Selection is required (someone must pick one), but the formal hard gate is Check
 - `seo`: per-page title/description, target phrases
 - `voice_notes`: do/don't list for future edits
 - `legal_pages[]`: template source, jurisdiction assumed, fields filled, review status
+- `docs_fragment`: internal (approved sitemap, voice/tone guidelines, SEO targets) + client (content guide: how copy is structured, voice do/don't list, where editable content lives)
 
-Together, `selected-direction.json` + `copy-deck.json` + scope tier = **`build-brief.json`**, the sole input contract for Stage 7.
+Together, `selected-direction.json` + `copy-deck.json` + scope tier = **`build-brief.json`**, the input contract for Stage 7. Assembling the brief also mechanically drafts **`deployment-waves.json`** — the proposed wave plan (sitemap + scope tier → waves; see "Staged Deployment Model" under Tech Stack) — so Checkpoint B reviews the *how it ships*, not just the *what*.
 
 ### Human checkpoint
-**✋ CHECKPOINT B — hard gate (pre-build).** Internal review of the complete build brief: chosen mood board direction + full copy deck + sitemap + scope tier. Nothing gets built until this is approved, because build rework is the most expensive kind. Reviewed artifacts: a rendered copy document (readable, per-page) alongside the selected mood board. Edits are applied to `copy-deck.json` before approval is recorded. Whether the client also gets an async look at this point is Open Decision #6.
+**✋ CHECKPOINT B — hard gate (pre-build).** Internal review of the complete build brief: chosen mood board direction + full copy deck + sitemap + scope tier + **the proposed deployment wave plan** (the reviewer can reorder, merge, or split waves). Nothing gets built until this is approved, because build rework is the most expensive kind. Reviewed artifacts: a rendered copy document (readable, per-page) alongside the selected mood board and `deployment-waves.json`. Edits are applied to `copy-deck.json` before approval is recorded. Whether the client also gets an async look at this point is Open Decision #6.
 
 ### Open questions / tradeoffs
 - **Factual accuracy:** AI copy will assert things about the client's business — verification step against `client-profile.json`, or human fact-check as part of Checkpoint B?
@@ -240,19 +250,22 @@ Together, `selected-direction.json` + `copy-deck.json` + scope tier = **`build-b
 ## Stage 7: Website Build
 
 ### What it does
-**Inputs:** `build-brief.json` (design tokens + copy blocks + sitemap + scope tier).
-**Outputs:** a working website on a staging URL. Frontend always; backend/API where the scope tier calls for it (forms → serverless handler; booking/e-commerce → integrate or build per tier; custom API → scoped separately). Also outputs a build manifest: stack used, components, env vars, third-party services, known limitations.
+**Inputs:** `build-brief.json` (design tokens + copy blocks + sitemap + scope tier) + `deployment-waves.json` (the wave plan approved at Checkpoint B — see "Staged Deployment Model" under Tech Stack).
+**Outputs:** the website, built and shipped **wave by wave** rather than as one monolithic drop. Each wave is a meaningful, client-visible slice (pages + components + integrations) that gets its own staging preview, its own Checkpoint C pass, and then deploys to production — while later waves are still being built. Frontend always; backend/API where the scope tier calls for it (forms → serverless handler; booking/e-commerce → integrate or build per tier; custom API → scoped separately). Also outputs a build manifest: stack used, components, env vars, third-party services, known limitations, and per-wave staging URLs.
 
 ### Data passed forward
 - The repo/codebase itself (per-client)
-- `staging-url` + `build-manifest.json` (stack, integrations, env/secrets list, CMS access if any)
+- `build-manifest.json` (stack, integrations, env/secrets list, CMS access if any) with `staging_urls[]` keyed by wave — one preview per wave, not a single staging URL
+- `deployment-waves.json`, updated with per-wave status as waves build, ship, or get descoped
 - Content mapped 1:1 from copy-deck blocks → components, so copy edits after review can be re-applied mechanically
+- `docs_fragment` (per wave): internal (stack, component map, integration details, env vars, wave deployment log) + client (site guide: page inventory, how each feature works, third-party service logins, CMS instructions if applicable)
 
 ### Human checkpoint
-No mid-build gate by default (the brief was approved at B); output is gated at Checkpoint C. Optional lightweight interim: an early staging preview after the first page for cheap course-correction on tier T3/T4 builds.
+No mid-build gate *within* a wave (the brief and wave plan were approved at B); each wave's output is gated at its own Checkpoint C pass before that wave deploys. The old idea of an optional early-staging interim check for T3/T4 is largely superseded: wave 1 *is* the early check — and it ships to production rather than sitting on staging.
 
 ### Open questions / tradeoffs
 - **One base stack + tiers, or stack-per-project?** A single template repo (e.g., Astro/Next + component library keyed to the block vocabulary) makes AI builds reliable and cheap; per-project freedom fits odd clients but kills repeatability. This is the biggest build decision.
+- **Wave granularity (Open Decision #43):** how many waves per tier, and what's the minimum viable wave — is a single page enough, or must each wave be a coherent user journey?
 - **"Backend where feasible":** define it per tier — integrate SaaS (Cal.com, Snipcart, Stripe Payment Links) vs. build custom? Where's the line where you decline/scope separately?
 - **CMS or not:** do clients get editing ability (adds CMS choice + training to handoff) or is post-launch editing a service?
 - **Who owns hosting accounts** — agency-owned (simpler ops, you're a dependency) vs. client-owned (cleaner handoff, messier setup)?
@@ -268,19 +281,21 @@ No mid-build gate by default (the brief was approved at B); output is gated at C
 ## Stage 8: Pre-Deploy Review
 
 ### What it does
-**Inputs:** staging URL + build manifest + build brief (as the acceptance criteria).
-**Outputs:** review verdict + punch list; after fixes, an approval record that unlocks deployment.
+**Inputs:** the current wave's staging preview + build manifest + build brief and wave plan (as the acceptance criteria).
+**Outputs:** per wave: a review verdict + punch list scoped to that wave's pages/components; after fixes, a per-wave approval record that unlocks *that wave's* production deploy. This stage now runs once per wave, not once per project.
 
 ### Data passed forward
-`predeploy-review.json`: checklist results (brief conformance, copy accuracy vs. approved deck, responsive behavior, forms/integrations tested, legal pages present *and non-placeholder* — content authored in Stage 6), punch-list items with status, approver + date. Approval record travels into the handoff package.
+`predeploy-review.json` (per wave): checklist results scoped to the wave's pages/components (brief conformance, copy accuracy vs. approved deck, responsive behavior, forms/integrations tested, legal pages present *and non-placeholder* — content authored in Stage 6), plus a **docs coherence** line item (do the documentation fragments so far hang together? An incoherent record usually means shaky stage reasoning). Punch-list items with status, approver + date. Per-wave approvals are stored in `checkpoints/checkpoint-C-wave-{n}.json` and travel into the handoff documentation.
+Plus a `docs_fragment` (internal): Checkpoint C results per wave, punch-list items and their resolutions.
 
 ### Human checkpoint
-**✋ CHECKPOINT C — hard gate (pre-deployment).** Internal reviewer walks the staging site against the approved build brief on desktop + mobile. Reviewed artifacts: the staging site itself + a checklist report (optionally AI-pre-filled with screenshots per page/viewport so the human verifies rather than hunts).
+**✋ CHECKPOINT C — hard gate, fired per wave (pre-deployment).** Internal reviewer walks the wave's staging preview against the approved build brief on desktop + mobile. The gate is unchanged in spirit — no wave ships without its own approval — but the scope changed: an approved wave goes live in production while later waves are still being built, so the first slice of the site can be live days before the last. Reviewed artifacts: the wave's staging preview + a checklist report scoped to that wave (optionally AI-pre-filled with screenshots per page/viewport so the human verifies rather than hunts). Approval recorded in `checkpoints/checkpoint-C-wave-{n}.json`.
 
 ### Open questions / tradeoffs
 - **Checklist definition:** what's on the mandatory list (a11y level? browser matrix?)?
 - **AI pre-review:** have an agent do a first pass (screenshots, link check, brief-vs-site diff) so the human reviews exceptions — or keep the human pass fully manual for accountability?
-- **Fix loop bounds:** how many fix→re-review cycles before it escalates from checklist item to scope conversation?
+- **Fix loop bounds:** how many fix→re-review cycles (now per wave) before it escalates from checklist item to scope conversation — and at what point does a stuck wave get descoped instead?
+- **Per-wave staleness:** later waves touch shared surfaces (nav, layout, tokens) — when does that re-arm an earlier wave's approval? Whole-artifact hashing is noisy here (couples with Open Decisions #7 and #43).
 
 ### Tech/tooling options
 - Screenshot matrix: Playwright across viewports (free)
@@ -292,18 +307,20 @@ No mid-build gate by default (the brief was approved at B); output is gated at C
 ## Stage 9: Stress Testing & Handoff
 
 ### What it does
-**Inputs:** approved site (staging, then production), build manifest.
-**Outputs:** stress/QA report (load behavior, performance scores, accessibility, broken links, form submissions under load) run before handoff; then the handoff package: live site, credentials transfer, docs, and a "what we built" summary for the client.
+**Inputs:** each approved wave as it deploys (then the full live site), build manifest, wave plan, and the documentation accumulated across Stages 1–8.
+**Outputs:** QA is **cumulative**: Lighthouse/pa11y/link checks run after *each* wave deploys, not only at the end, with results keyed by wave in `qa-report.json`. Load testing (k6) still runs **once, after all waves are live** — it only means anything against the full site under realistic traffic. Handoff is the final event after the last wave deploys and passes QA — but by then the client has already been seeing (and using) the earlier waves in production. The handoff docs are *assembled* from the fragments Stages 1–8 already wrote (see "Documentation Tracks" under Tech Stack), not authored from scratch here.
 
 ### Data passed forward (terminal stage)
-- `qa-report.md/json`: load test results vs. thresholds, Lighthouse scores, a11y findings, link check, uptime monitor confirmation
-- Handoff package: credentials (password manager transfer), DNS/hosting docs, CMS guide if applicable, maintenance expectations, the client-facing summary
+- `qa-report.md/json`: per-wave Lighthouse/a11y/link results keyed by wave, plus the end-of-project load test vs. thresholds and uptime monitor confirmation
+- Handoff package: credentials (password manager transfer), DNS/hosting docs, maintenance expectations, and the **assembled client guide** (`docs/client-guide.md` → PDF and/or a clean HTML page the client can bookmark). The final assembly pass adds a table of contents, resolves placeholder references between fragments, and normalizes formatting — the CMS guide and "what we built" content are fragments Stages 5–8 already wrote
+- `docs/project-record.md` gets a closing summary (timeline, budget vs. actual, lessons learned) and is archived with the client folder
+- `docs_fragment`: internal (QA results, performance baselines, known limitations) + client (maintenance: who to contact, what's monitored, domain/service renewal dates)
 
 ### Human checkpoint
-No new hard gate — Checkpoint C already approved deployment. Light gate: a human confirms the QA report meets thresholds and personally sends the handoff (an AI shouldn't fire-and-forget the client-facing handoff email).
+No new hard gate — each wave's Checkpoint C already approved its deployment. Light gate: a human confirms the QA report meets thresholds and personally sends the handoff (an AI shouldn't fire-and-forget the client-facing handoff email).
 
 ### Open questions / tradeoffs
-- **"Basic stress testing" thresholds:** define pass/fail numbers per tier (e.g., static T1 barely needs load testing; T3 booking flow does). What concurrency is realistic for these clients?
+- **"Basic stress testing" thresholds:** define pass/fail numbers per tier (e.g., static T1 barely needs load testing; T3 booking flow does). What concurrency is realistic for these clients? And with waves: do per-wave QA gates use the same Lighthouse/a11y thresholds as the final full-site pass, or looser interim numbers? (Open Decision #40.)
 - **Test target:** load-test staging (safe, but different infra) vs. production pre-announcement (real numbers, small risk)?
 - **Post-handoff monitoring:** does the pipeline end at handoff, or include uptime monitoring/maintenance as a product decision?
 - **Credential transfer mechanics:** secure handoff method for a lean stack?
@@ -318,8 +335,12 @@ No new hard gate — Checkpoint C already approved deployment. Light gate: a hum
 
 ## Layer 3 — Failure & fallback path
 
-- **Build doesn't match the brief (Stage 7):** the template repo is the safety net — worst case, a human hand-assembles pages from the component library using the copy deck; the brief's block structure means this is tedious, not creative, work. If AI builds fail repeatedly at a given tier, that tier drops to human-built until the template/prompts improve.
-- **Checkpoint C keeps failing (Stage 8):** after the agreed fix-loop bound, stop iterating and reconvene against the build brief — either the brief was wrong (loop back to Checkpoint B artifacts) or the scope tier was wrong (loop back to Checkpoint A).
+Failure is now **per wave**, not per site — a broken wave blocks itself, nothing that already shipped:
+
+- **A wave's build fails or Checkpoint C rejects it (Stages 7–8):** only that wave is blocked; earlier waves remain live in production. The fix loop runs on the blocked wave alone. If a wave *repeatedly* fails, it can be **descoped** — moved to a post-launch enhancement list (recorded in `deployment-waves.json`) — so the rest of the site still reaches handoff.
+- **A shipped wave breaks something live:** rollback is per-wave — revert to the previous wave's state while fixing, without taking down the waves before it.
+- **Build doesn't match the brief (Stage 7):** the template repo is the safety net — worst case, a human hand-assembles pages from the component library using the copy deck; the brief's block structure means this is tedious, not creative, work — and it's now wave-sized, not site-sized. If AI builds fail repeatedly at a given tier, that tier drops to human-built until the template/prompts improve.
+- **A wave's Checkpoint C keeps failing past the fix-loop bound (Stage 8):** first try descoping the wave (see above). If it isn't descopeable — it's the core of the site — stop iterating and reconvene against the build brief: either the brief was wrong (loop back to Checkpoint B artifacts) or the scope tier was wrong (loop back to Checkpoint A).
 - **Stress test fails (Stage 9):** deployment holds; perf issues route back to Stage 7 as punch-list items. If the failure is hosting-tier-related (traffic beyond free tier), that's a scope conversation with the client, not a code fix.
 
 ---
@@ -365,6 +386,88 @@ All per-stage tool choices are ♻️ **reversible** — each stage only has to 
 
 **Secrets/env management:** per-client API keys and service credentials (image APIs, Cal.com, Stripe, hosting tokens) live in a per-client `.env` file inside that client's folder — consistent with the file-based storage approach. Keep client `.env` files out of any git repo and out of AI context except the specific stage that needs them.
 
+## Staged Deployment Model (client sites ship in waves)
+
+The site does not deploy once at the end — it deploys to production **incrementally, in waves**. Each wave is a meaningful, client-visible slice of the site (pages + components + integrations) that goes live independently after its own Checkpoint C pass. Why: the client sees something real early, so taste/scope mismatch surfaces when it's cheap to fix instead of at handoff; each QA pass covers a small surface, so a bug in the hero no longer blocks deployment of everything; and T3/T4 builds lose the long dark period between Checkpoint B approval and anything being live.
+
+**The wave plan.** `deployment-waves.json` is drafted mechanically when the build brief is assembled (sitemap + scope tier → proposed waves) and reviewed at Checkpoint B — the reviewer can reorder, merge, or split waves. Stage 7 then executes it in order. Schema: `schemas/deployment-waves.schema.json`. Each wave:
+
+```json
+{
+  "wave_id": "wave-1",
+  "label": "Core landing experience",
+  "pages": ["index", "about"],
+  "components": ["hero", "feature-grid", "cta-band", "footer"],
+  "integrations": [],
+  "deploy_target": "production",
+  "depends_on": null
+}
+```
+
+**Per-tier wave defaults** (starting points to calibrate on the pilots, not law — see Open Decision #43):
+
+| Tier | Waves | Typical composition |
+|---|---|---|
+| T1 (brochure) | 1–2 | Homepage first, inner pages second — simple enough that 1 wave may suffice |
+| T2 (+CMS+forms) | 2–3 | Static pages → CMS-driven pages → forms/contact |
+| T3 (booking/e-commerce) | 3–4 | Marketing pages → product/service listings → booking/cart flow → transactional emails/confirmations |
+| T4 (custom backend) | 4+ | Frontend shell → API integrations one at a time → admin/dashboard if applicable |
+
+**How it changes the gates and QA:**
+- Checkpoint B now also approves the wave plan (it's part of the build-brief review surface).
+- Checkpoint C fires **per wave**: staging preview → checklist scoped to that wave's pages/components → punch list + fix loop → approval in `checkpoints/checkpoint-C-wave-{n}.json`. The hard gate is unchanged in spirit — no wave ships without its approval — but wave 1 can be live in production while wave 3 is still being built.
+- Stage 9 QA is cumulative: Lighthouse/pa11y/link checks after each wave deploys (keyed by wave in `qa-report.json`); load testing (k6) once at the end against the full live site.
+
+**Production URL strategy.** The production URL is live from wave 1: deploy to the production domain, or a temporary subdomain if DNS isn't transferred yet (with a recorded redirect plan for when it is). Subsequent waves are **additive** — new pages/routes appear; existing ones may be enhanced (wave 1's static hero gains wave 3's dynamic booking widget). Rollback is **per-wave**: if wave 3 breaks something, roll back to the wave-2 state while fixing, without taking down waves 1–2.
+
+**The tradeoff, stated plainly:** N waves means N Checkpoint C review cycles instead of one. Each cycle is smaller and its blast radius is a fraction of a monolithic review, but the coordination overhead is real — which is why T1 defaults to 1–2 waves, not 4. Wave granularity, the minimum viable wave, and per-wave approval staleness are Open Decision #43.
+
+## Documentation Tracks (docs are a pipeline output, not an afterthought)
+
+Every stage produces a **documentation fragment** as part of its normal output ("Data passed forward" now lists a `docs_fragment` per stage). Fragments accumulate into two documents that exist from the start and grow — nothing is written from scratch at handoff.
+
+**Track 1 — internal project record** (`docs/project-record.md`): what we found, what we decided, why, and what the client said. For PyroSynergy's own records — revisiting the project months later, case studies, and learning what the pipeline gets right/wrong. The raw stage JSON stays the machine contract; this is the version a human actually reads in six months.
+
+**Track 2 — client deliverable documentation** (`docs/client-guide.md`): the handoff doc the client receives. How their site works, how to update content, brand guidelines distilled from the mood board selection, who to contact for changes, what third-party services are integrated and how credentials are managed. Grows from Stage 5 onward — Stages 1–4 are internal-only.
+
+**Per-stage fragments:**
+
+| Stage | Internal record fragment | Client guide fragment |
+|---|---|---|
+| 1. Footprint scan | What was found, gaps identified, data sources + confidence | — |
+| 2. Questionnaire | Client's stated goals, key quotes from call/form, areas of ambiguity | — |
+| 3. Competitive research | Competitor landscape summary, positioning rationale | — |
+| 4. Findings + Checkpoint A | Approved direction, scope-tier rationale, reviewer notes | — |
+| 5. Mood boards | Selected option and why; rejected options with reasons | Brand guide: colors (hex values), fonts, imagery style, tone words — for a non-designer |
+| 6. Copy + Checkpoint B | Approved sitemap, voice/tone guidelines, SEO targets | Content guide: how copy is structured, voice do/don't list, where editable content lives |
+| 7. Build (per wave) | Stack, component map, integration details, env vars, wave deployment log | Site guide: page inventory, how each feature works, third-party logins, CMS instructions |
+| 8. Pre-deploy review | Checkpoint C results per wave, punch-list items + resolutions | — |
+| 9. Stress test + handoff | QA results, performance baselines, known limitations | Maintenance: who to contact, what's monitored, domain/service renewal dates |
+
+**Assembly.** After each stage, the stage skill appends its fragment to the track file(s); raw fragments can optionally be kept in `docs/fragments/` so a re-run can regenerate one stage's fragment without hand-editing the assembled doc. At handoff, Stage 9 runs a final pass over the client guide: table of contents, placeholder references between fragments resolved, consistent formatting, then conversion to the handoff format (PDF and/or a clean HTML page the client can bookmark). The internal record gets a closing summary (timeline, budget vs. actual, lessons learned) and is archived with the client folder. Skeletons live in `templates/docs/project-record-template.md` and `templates/docs/client-guide-template.md`.
+
+**Docs at checkpoints.** At each gate the reviewer also skims the fragments generated so far — not a separate review, a quality signal: if the internal record is incoherent, the stage's reasoning was probably shaky too. "Docs coherence" is a line item on the A/B/C checklists.
+
+**Client folder layout (with docs):**
+
+```
+clients/{name}/
+  artifacts/                    stage outputs (NN-*.json / .md, moodboards/)
+  checkpoints/
+    checkpoint-A.json
+    checkpoint-B.json
+    checkpoint-C-wave-1.json    per-wave Checkpoint C approvals
+    checkpoint-C-wave-2.json
+  docs/
+    project-record.md           internal, grows every stage
+    client-guide.md             client-facing, grows from Stage 5 onward
+    fragments/                  raw fragments before assembly (optional, for re-runs)
+  site/                         Stage 7 build output
+  .env                          per-client secrets (git-ignored)
+```
+
+How polished the client guide should be — functional reference vs. friendly walkthrough vs. tiered by scope tier, branded vs. plain — is Open Decision #44.
+
 ## Data storage & handoff format between stages
 
 | Option | Tradeoffs | Lock-in |
@@ -394,12 +497,14 @@ Any stage can re-run, but approvals must not silently survive stale inputs. Prop
 | 4. Findings deck + Checkpoint A | ~30 min gen + 30 min review | < $1 |
 | 5. Mood boards | ~1 h | $2–4 |
 | 6. Copywriting + Checkpoint B | ~1–2 h gen + 1 h review | $2–5 |
-| 7. Website build | 1 day (T1) → 3+ days (T3/T4) | $10–30 |
-| 8. Pre-deploy review (Checkpoint C) | 2–4 h incl. fix loop | < $2 |
-| 9. Stress test & handoff | 2–3 h | < $2 |
+| 7. Website build | **per wave:** ~0.5–1 day · T1 = 1–2 waves (~1 day total), T2 = 2–3 waves (~1–2 days), T3 = 3–4 waves (~2–3 days), T4 = 4+ waves (3+ days) | $10–30 total across waves |
+| 8. Pre-deploy review (Checkpoint C, per wave) | ~1–2 h per wave incl. fix loop (≈ 2–4 h total at T1/T2, more at T3/T4) | < $2 |
+| 9. Stress test & handoff | ~30 min QA per wave (as each deploys) + 2–3 h final (load test + docs assembly + handoff) | < $2 |
 | **Full run** | **≤ 1 week elapsed (T1–T2)** | **< $50/client** (excl. paid-tier subscriptions once concurrency demands them) |
 
 These numbers exist to force tier decisions ("is this feature worth blowing the budget?") — treat them as budgets to defend, not estimates to report against. Revisit after the first two pilot clients.
+
+**Note on waves:** wave-based deployment adds N review cycles (one Checkpoint C per wave) versus one monolithic review — total review time stays roughly flat, but each cycle's blast radius is a fraction of the site, and the first wave is earning client feedback while later ones are still in build.
 
 ## Deployment target (for client sites — the pipeline itself deploys nowhere)
 
@@ -474,10 +579,12 @@ Consolidated from all stages — work through these one at a time. Roughly order
 33. CMS for clients: yes (which? note Decap's git-repo/hosting consequence) vs. edits-as-a-service (Stage 7).
 34. Hosting account ownership: agency vs. client (Stage 7, couples with #35).
 35. Deployment target: confirm Cloudflare Pages as default; define when Next.js-only needs justify Vercel Pro's $20/seat/month (couples with #31, #34).
-36. Optional early-staging interim check for T3/T4 builds (Stage 7).
+36. Optional early-staging interim check for T3/T4 builds (Stage 7) — largely superseded by the staged deployment model (wave 1 *is* the early check, and it ships to production); anything left here folds into #43.
 37. Pre-deploy checklist contents: a11y level, browser matrix (Stage 8; legal pages now covered by Stage 6 + #30).
 38. AI pre-review pass vs. fully manual human review at Checkpoint C (Stage 8).
 39. Fix-loop bounds before punch list escalates to a scope conversation (Stage 8).
-40. Stress-test pass/fail thresholds per tier, and staging vs. production as the test target (Stage 9).
+40. Stress-test pass/fail thresholds per tier, and staging vs. production as the test target (Stage 9). With waves, this splits: per-wave QA thresholds (Lighthouse/pa11y after each wave deploys) vs. full-site thresholds at the end — same numbers or looser interim ones, and does a per-wave miss block only that wave or the queue behind it?
 41. Post-handoff monitoring/maintenance: in-scope product or pipeline ends at handoff (Stage 9).
 42. Secure credential transfer method at handoff (Stage 9).
+43. **Wave granularity per tier** (Stages 7–8): how many waves per tier, and what's the minimum viable wave — is a single page enough, or must each wave be a coherent user journey? Includes per-wave approval staleness: later waves touch shared surfaces (nav, layout, tokens), so when does that re-arm an earlier wave's Checkpoint C? (Couples with #7 and #36.)
+44. **Client guide format & depth** (Stage 9 / Documentation Tracks): (a) functional reference doc assuming technical comfort, (b) friendly walkthrough with screenshots — more effort, better for non-technical clients, or (c) tiered by scope tier (T1 gets a one-pager, T3/T4 a full guide)? And does the guide get a branded cover page matching the site's visual identity, or stay a plain functional doc?

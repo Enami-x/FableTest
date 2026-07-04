@@ -18,6 +18,8 @@ description: Stage 3 — competitive research informed by the onboarding call. A
 4. Write the single source of truth `audience_profile` (demographics, sophistication,
    decision_drivers, objections) — Stages 5–6 depend on it.
 5. Validate: `node scripts/validate-artifact.mjs <slug> 03-competitive-research.json`.
+6. **Docs:** append the internal fragment (competitor landscape summary, positioning
+   rationale) to `docs/project-record.md` under "Stage 3".
 
 ## Source policy
 Competitor **websites** are safe to crawl/screenshot. Competitor **social presence**

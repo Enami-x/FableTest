@@ -15,15 +15,18 @@ production per the skills; they're optional tooling, not required to run the mac
 ## Layout
 ```
 decisions/     🔒 versioned schema decisions (scope-tiers, block-types, design-tokens) + vocab.json
-schemas/       JSON schemas for all 11 artifacts + the checkpoint record
+schemas/       JSON schemas for all 12 artifacts + the checkpoint record
 skills/        one Claude Code skill per stage (01–09) — the human triggers these
 scripts/       machinery: validation, checkpoints, status, + stage helpers
   lib/         schema-validate · client-paths · checkpoint (hashing/staleness) · vocab
+templates/
+  docs/        skeletons for the two documentation tracks (project record, client guide)
 clients/<slug>/
   intake.json  seed input for Stage 1
-  artifacts/   NN-*.json stage outputs (+ moodboards/)
-  checkpoints/ checkpoint-A/B/C.json (approval + reviewed-artifact hashes)
-  site/        Stage 7 build output
+  artifacts/   NN-*.json stage outputs (+ moodboards/), incl. 06-deployment-waves.json
+  checkpoints/ checkpoint-A/B.json + checkpoint-C-wave-N.json (C fires per deployment wave)
+  docs/        project-record.md (internal) · client-guide.md (client-facing) — grow each stage
+  site/        Stage 7 build output (built + deployed wave by wave)
   .env         per-client secrets (git-ignored)
 ```
 
@@ -36,7 +39,7 @@ node scripts/validate-moodboards.mjs acme                # validate the 3–4 mo
 node scripts/assemble-build-brief.mjs acme               # Stage 6: compose build brief
 node scripts/build-site.mjs acme                         # Stage 7: build site + manifest
 node scripts/linkcheck.mjs acme                          # QA: internal links (real check)
-node scripts/checkpoint-approve.mjs acme A "you" "notes" # record a human gate (A|B|C)
+node scripts/checkpoint-approve.mjs acme A "you" "notes" # record a human gate (A|B|C|C:wave-N)
 node scripts/pipeline-status.mjs acme                    # progress + checkpoint staleness
 node scripts/selftest.mjs                                # test the machinery itself
 ```

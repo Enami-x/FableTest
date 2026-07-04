@@ -17,6 +17,7 @@ export const ARTIFACTS = [
   { stage: 5, file: "05-selected-direction.json", schema: "selected-direction" },
   { stage: 6, file: "06-copy-deck.json", schema: "copy-deck" },
   { stage: 6, file: "06-build-brief.json", schema: "build-brief" },
+  { stage: 6, file: "06-deployment-waves.json", schema: "deployment-waves" },
   { stage: 7, file: "07-build-manifest.json", schema: "build-manifest" },
   { stage: 8, file: "08-predeploy-review.json", schema: "predeploy-review" },
   { stage: 9, file: "09-qa-report.json", schema: "qa-report" },
@@ -34,6 +35,8 @@ export function paths(slug) {
     moodboards: join(dir, "artifacts", "moodboards"),
     checkpoints: join(dir, "checkpoints"),
     site: join(dir, "site"),
+    docs: join(dir, "docs"),
+    docsFragments: join(dir, "docs", "fragments"),
     env: join(dir, ".env"),
     manual: join(dir, "manual-inputs"),
   };

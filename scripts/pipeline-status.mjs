@@ -19,7 +19,7 @@ if (!existsSync(clientDir(slug))) {
 
 console.log(`\nPipeline status — ${slug}\n${"=".repeat(40)}`);
 
-const GATE_AFTER = { "04-direction-inputs.json": "A", "06-build-brief.json": "B", "07-build-manifest.json": "C" };
+const GATE_AFTER = { "04-direction-inputs.json": "A", "06-deployment-waves.json": "B", "07-build-manifest.json": "C (per wave)" };
 
 for (const a of ARTIFACTS) {
   const p = artifactPath(slug, a.file);
@@ -39,13 +39,19 @@ for (const a of ARTIFACTS) {
 console.log(`\nCheckpoints\n${"-".repeat(40)}`);
 const staleness = checkStaleness(slug);
 for (const cp of ["A", "B", "C"]) {
-  const found = staleness.find((s) => s.checkpoint === cp);
-  if (!found) {
-    console.log(`  Checkpoint ${cp}: not yet approved  (reviews: ${CHECKPOINT_GATES[cp].join(", ")})`);
-  } else if (found.status === "stale") {
-    console.log(`  Checkpoint ${cp}: ⚠ STALE — re-approval needed. Drifted: ${found.drifted.join(", ")}`);
-  } else {
-    console.log(`  Checkpoint ${cp}: ${found.status}`);
+  const entries = staleness.filter((s) => s.checkpoint === cp);
+  if (entries.length === 0) {
+    const perWave = cp === "C" ? "; fires per wave — approve as C:wave-N" : "";
+    console.log(`  Checkpoint ${cp}: not yet approved  (reviews: ${CHECKPOINT_GATES[cp].join(", ")}${perWave})`);
+    continue;
+  }
+  for (const found of entries) {
+    const label = found.wave ? `${cp} (${found.wave})` : cp;
+    if (found.status === "stale") {
+      console.log(`  Checkpoint ${label}: ⚠ STALE — re-approval needed. Drifted: ${found.drifted.join(", ")}`);
+    } else {
+      console.log(`  Checkpoint ${label}: ${found.status}`);
+    }
   }
 }
 console.log("");

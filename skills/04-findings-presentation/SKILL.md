@@ -18,10 +18,15 @@ description: Stage 4 — internal findings presentation. Distill all Layer 1 res
    `brand_voice_guardrails`, `scope_tier`, `content_inventory` (exists vs. to_write).
    Stamp `vocabVersions.scopeTiers`.
 3. Validate: `node scripts/validate-artifact.mjs <slug> 04-direction-inputs.json`.
+4. **Docs:** append the internal fragment (approved direction, scope-tier rationale,
+   reviewer notes) to `docs/project-record.md` under "Stage 4" — after the checkpoint,
+   so it records the *reviewed* direction.
 
 ## ✋ Checkpoint A (hard gate, internal)
 Team reviews `04-findings-deck.md`. Corrections are written back into
-`04-direction-inputs.json` (the *reviewed* version is what flows on). Then record it:
+`04-direction-inputs.json` (the *reviewed* version is what flows on). Checklist
+includes **docs coherence**: skim `docs/project-record.md` so far — an incoherent
+record is a signal the stage's reasoning was shaky. Then record it:
 ```
 node scripts/checkpoint-approve.mjs <slug> A "<reviewer>" "notes"
 ```

@@ -31,6 +31,19 @@
       }
     },
     "staging_url": { "type": ["string", "null"] },
+    "staging_urls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wave_id", "url"],
+        "properties": {
+          "wave_id": { "type": "string", "pattern": "^wave-[0-9]+$" },
+          "url": { "type": ["string", "null"] },
+          "deployed_to_production_at": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    },
     "site_dir": { "type": "string" },
     "components": { "type": "array", "items": { "type": "string" } },
     "integrations": {

@@ -51,6 +51,38 @@
         "broken": { "type": "array", "items": { "type": "string" } }
       }
     },
+    "waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wave_id", "verdict"],
+        "properties": {
+          "wave_id": { "type": "string", "pattern": "^wave-[0-9]+$" },
+          "measured_at": { "type": "string", "format": "date-time" },
+          "lighthouse": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "performance": { "type": "number", "minimum": 0 },
+              "accessibility": { "type": "number", "minimum": 0 },
+              "best_practices": { "type": "number", "minimum": 0 },
+              "seo": { "type": "number", "minimum": 0 }
+            }
+          },
+          "accessibility_issues": { "type": "array", "items": { "type": "string" } },
+          "links": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "checked": { "type": "number", "minimum": 0 },
+              "broken": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "verdict": { "type": "string", "enum": ["pass", "fail"] }
+        }
+      }
+    },
     "verdict": { "type": "string", "enum": ["pass", "fail"] }
   }
 }
