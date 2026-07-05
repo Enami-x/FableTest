@@ -1,0 +1,19 @@
+---
+import Section from "../Section.astro";
+import Card from "../Card.astro";
+const { block } = Astro.props;
+---
+
+<Section>
+  {block.heading && <h2 class="mb-8 text-h2">{block.heading}</h2>}
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      (block.items ?? []).map((i: any) => (
+        <Card>
+          <h3 class="font-heading text-xl">{i.heading}</h3>
+          <p class="mt-2 leading-relaxed text-muted">{i.body}</p>
+        </Card>
+      ))
+    }
+  </div>
+</Section>

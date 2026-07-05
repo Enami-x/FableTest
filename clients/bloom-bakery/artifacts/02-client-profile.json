@@ -1,0 +1,31 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 2,
+  "generated_at": "2026-07-05T14:30:00Z",
+  "generated_by": "claude-code",
+  "goals": [
+    "Drive online sales (especially wholesale/catering inquiries, currently invisible)",
+    "Tell the sourdough story — ingredient sourcing, fermentation process, why Bloom is different",
+    "Make the micro-café bookable and visible (Friday–Sunday séjour-style reserved seatings)"
+  ],
+  "audience": {
+    "description": "Food-conscious Londoners aged 25–50, mix of weekday commuters, weekend brunch-seekers, and corporate event planners.",
+    "segments": ["daily commuters seeking premium breakfast", "weekend brunch groups / Instagram influencers", "corporate catering / wholesale buyers", "bread enthusiasts / sourdough nerds"]
+  },
+  "brand_voice": ["artisanal", "warm", "educational"],
+  "scope_signal": {
+    "budget_band": "medium",
+    "suggested_tier": "T3"
+  },
+  "stated_competitors": ["Gail's Bakery", "Poilâne (Paris, aspirational)", "Borough Market vendors"],
+  "must_have_features": [
+    "Better e-commerce flow (pre-orders + gift cards)",
+    "Café table booking system",
+    "Fermentation/sourcing story (video + text)",
+    "Wholesale / catering inquiry form (not on current site)"
+  ],
+  "content_ownership": {
+    "client_supplies": ["baking process videos (shot for TikTok)", "supplier / farm photos", "team bios and headshots", "customer testimonials"],
+    "we_produce": ["all web copy", "sourcing story narrative", "café booking UX", "e-commerce product descriptions", "SEO metadata"]
+  }
+}

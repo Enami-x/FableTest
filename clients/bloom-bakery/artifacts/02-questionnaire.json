@@ -1,0 +1,65 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 2,
+  "generated_at": "2026-07-05T11:00:00Z",
+  "generated_by": "claude-code",
+  "questions": [
+    {
+      "id": "q-goals",
+      "text": "What does a successful new website do for Bloom in the next year? More online sales, better brand story, café bookings, or something else?",
+      "rationale": "Anchors positioning; current site hints at all three but doesn't excel at any.",
+      "addresses_gap": null,
+      "kind": "core"
+    },
+    {
+      "id": "q-checkout",
+      "text": "The Shopify checkout is feedback as clunky. What's the main friction — shipping cost display, payment methods, or complexity?",
+      "rationale": "Surfaces the specific e-commerce pain point so we design a cleaner flow.",
+      "addresses_gap": "Shopify store is clunky — product filtering broken, checkout is 5 steps",
+      "kind": "generated"
+    },
+    {
+      "id": "q-story",
+      "text": "Walk us through Bloom's baking philosophy — ingredient sourcing, fermentation time, why sourdough over commercial yeast?",
+      "rationale": "The website hides the story; TikTok hints at it. This becomes the positioning angle.",
+      "addresses_gap": "Website doesn't explain the baking philosophy / ingredient sourcing",
+      "kind": "generated"
+    },
+    {
+      "id": "q-preorder",
+      "text": "Do you want customers to pre-order specialty items (e.g., weekend focaccia, seasonal), and if so, how?",
+      "rationale": "Pre-orders solve queue complaints and forecasting; clarifies backend complexity.",
+      "addresses_gap": "no pre-order system for specialty items",
+      "kind": "generated"
+    },
+    {
+      "id": "q-cafe",
+      "text": "The micro-café is loved but invisible online. Can people book a table, and if not, why not?",
+      "rationale": "Booking system unlocks a revenue stream and improves the customer experience.",
+      "addresses_gap": "No online appointment/visit-booking for the micro-café",
+      "kind": "generated"
+    },
+    {
+      "id": "q-voice",
+      "text": "Pick three words for how Bloom should sound — artisanal, playful, educational, premium, accessible?",
+      "rationale": "Seeds brand voice; Instagram says 'warm community', TikTok says 'fun and youthful'.",
+      "addresses_gap": null,
+      "kind": "core"
+    },
+    {
+      "id": "q-content",
+      "text": "Do you have baking process videos, team bios, sourcing supplier info, or customer testimonials we can use?",
+      "rationale": "Sets content_ownership; TikTok suggests video assets exist.",
+      "addresses_gap": null,
+      "kind": "core"
+    }
+  ],
+  "call_agenda": [
+    { "topic": "Goals & primary conversion (online sales vs. brand vs. café bookings)", "probe": "live" },
+    { "topic": "Shopify checkout pain points & pre-order appetite", "probe": "live" },
+    { "topic": "Baking philosophy & story (fermentation, sourcing, why Bloom stands out)", "probe": "live" },
+    { "topic": "Micro-café visibility & booking", "probe": "form" },
+    { "topic": "Brand voice words", "probe": "form" },
+    { "topic": "Content assets (videos, bios, supplier stories, testimonials)", "probe": "form" }
+  ]
+}

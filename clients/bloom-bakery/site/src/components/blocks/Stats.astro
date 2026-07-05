@@ -1,0 +1,18 @@
+---
+import Section from "../Section.astro";
+const { block } = Astro.props;
+---
+
+<Section>
+  {block.heading && <h2 class="mb-8 text-h2">{block.heading}</h2>}
+  <div class="grid gap-6 sm:grid-cols-3">
+    {
+      (block.items ?? []).map((i: any) => (
+        <div class="text-center">
+          <div class="text-4xl font-bold text-accent">{i.value}</div>
+          <div class="mt-1 text-muted">{i.label}</div>
+        </div>
+      ))
+    }
+  </div>
+</Section>

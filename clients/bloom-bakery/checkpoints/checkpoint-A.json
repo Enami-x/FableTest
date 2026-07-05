@@ -1,0 +1,14 @@
+{
+  "client_slug": "bloom-bakery",
+  "checkpoint": "A",
+  "status": "approved",
+  "decided_at": "2026-07-05T06:11:22.571Z",
+  "approver": "you",
+  "notes": "test approval",
+  "reviewed_artifacts": [
+    {
+      "path": "artifacts/04-direction-inputs.json",
+      "sha256": "37438d21e8d2a500344e6dbe851fa004a1013f37f59f60b5b07d6fae5b298e11"
+    }
+  ]
+}

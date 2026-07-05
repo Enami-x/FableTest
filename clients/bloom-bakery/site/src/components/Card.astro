@@ -1,0 +1,18 @@
+---
+// Content card with hover + focus-within lift (works for keyboard users tabbing to
+// a link inside the card, not just mouse hover).
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "rounded-lg border border-black/5 bg-white p-6 shadow-sm transition duration-200",
+    "hover:-translate-y-1 hover:shadow-md focus-within:-translate-y-1 focus-within:shadow-md",
+    cls,
+  ]}
+>
+  <slot />
+</div>

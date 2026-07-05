@@ -1,0 +1,44 @@
+---
+import Section from "../Section.astro";
+const { block } = Astro.props;
+// action is a backend route mounted at the site root regardless of page depth.
+---
+
+<Section>
+  {block.heading && <h2 class="mb-6 text-h2">{block.heading}</h2>}
+  <form method="post" action="/api/contact" class="max-w-xl space-y-4">
+    {
+      (block.fields ?? []).map((f: any) =>
+        f.type === "textarea" ? (
+          <div>
+            <label class="mb-1 block font-semibold" for={f.name}>{f.label}</label>
+            <textarea
+              id={f.name}
+              name={f.name}
+              required={f.required}
+              rows="4"
+              class="w-full rounded border border-black/20 p-3 transition focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+            />
+          </div>
+        ) : (
+          <div>
+            <label class="mb-1 block font-semibold" for={f.name}>{f.label}</label>
+            <input
+              id={f.name}
+              name={f.name}
+              type={f.type}
+              required={f.required}
+              class="w-full rounded border border-black/20 p-3 transition focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+            />
+          </div>
+        ),
+      )
+    }
+    <button
+      type="submit"
+      class="btn bg-accent px-5 py-3 text-white hover:bg-accent-600 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+    >
+      {block.submit_label ?? "Send"}
+    </button>
+  </form>
+</Section>

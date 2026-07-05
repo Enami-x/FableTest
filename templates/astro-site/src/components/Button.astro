@@ -1,0 +1,18 @@
+---
+// Reusable button/link. Has explicit hover AND focus-visible states (quality bar).
+interface Props {
+  href?: string;
+  variant?: "primary" | "ghost";
+  class?: string;
+}
+const { href = "#", variant = "primary", class: cls = "" } = Astro.props;
+const variants: Record<string, string> = {
+  primary:
+    "bg-accent text-white hover:bg-accent-600 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2",
+  ghost: "bg-brand text-ink hover:bg-brand-600 focus-visible:ring-2 focus-visible:ring-accent",
+};
+---
+
+<a href={href} class:list={["btn px-5 py-3", variants[variant] ?? variants.primary, cls]}>
+  <slot />
+</a>

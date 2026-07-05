@@ -1,0 +1,21 @@
+---
+import Section from "../Section.astro";
+import Button from "../Button.astro";
+import Placeholder from "../Placeholder.astro";
+const { block } = Astro.props;
+---
+
+<Section>
+  <div class="grid gap-10 md:grid-cols-2 md:items-center">
+    <div>
+      <h2 class="text-h2">{block.heading}</h2>
+      {block.body && <p class="mt-4 leading-relaxed text-muted">{block.body}</p>}
+      {block.cta && (
+        <div class="mt-6">
+          <Button href={block.cta.href} variant="ghost">{block.cta.label}</Button>
+        </div>
+      )}
+    </div>
+    {block.media_hint && <Placeholder alt={block.media_hint} ratio="4/3" />}
+  </div>
+</Section>

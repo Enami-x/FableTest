@@ -1,0 +1,23 @@
+---
+// Responsive image slot. Until real assets are dropped in, this renders an
+// accessible, aspect-ratio-locked placeholder carrying the media_hint as its label
+// (no broken src paths). When a real image exists, swap for astro:assets <Image>
+// with the same alt — the layout box is already correct and responsive.
+interface Props {
+  alt: string;
+  ratio?: string; // e.g. "4/3", "1/1", "16/9"
+  class?: string;
+}
+const { alt, ratio = "4/3", class: cls = "" } = Astro.props;
+---
+
+<figure class:list={["m-0", cls]}>
+  <div
+    class="flex w-full items-center justify-center overflow-hidden rounded-lg bg-brand-50 p-4 text-center"
+    style={`aspect-ratio:${ratio}`}
+    role="img"
+    aria-label={alt}
+  >
+    <span class="text-sm text-muted">{alt}</span>
+  </div>
+</figure>

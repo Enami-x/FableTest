@@ -2,9 +2,9 @@
   "client_slug": "marigold-physio",
   "checkpoint": "B",
   "status": "approved",
-  "decided_at": "2026-07-04T21:25:13.683Z",
-  "approver": "internal",
-  "notes": "re-approval after CRLF hash stabilization; adds 06-deployment-waves.json (single-wave plan, pre-wave worked example)",
+  "decided_at": "2026-07-05T07:16:24.478Z",
+  "approver": "you",
+  "notes": "re-approved after client_name addition",
   "reviewed_artifacts": [
     {
       "path": "artifacts/05-selected-direction.json",
@@ -16,7 +16,7 @@
     },
     {
       "path": "artifacts/06-build-brief.json",
-      "sha256": "1ee65cf0c2bbc3f6b92136be71c8c12ea3244688b52b926ae3c703dbd0da2548"
+      "sha256": "5153994c161b5187b0ddf4b16b0e18bf7a0c1243e92d3075d586fb56dcca88f1"
     },
     {
       "path": "artifacts/06-deployment-waves.json",

@@ -1,0 +1,11 @@
+---
+import Section from "../Section.astro";
+const { block } = Astro.props;
+---
+
+<Section>
+  <div class="max-w-2xl">
+    {block.heading && <h2 class="mb-4 text-h2">{block.heading}</h2>}
+    {block.body && <p class="leading-relaxed text-muted">{block.body}</p>}
+  </div>
+</Section>

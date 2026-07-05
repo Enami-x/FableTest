@@ -1,0 +1,30 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 5,
+  "generated_at": "2026-07-05T17:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "option": 2,
+  "label": "Warm Grain",
+  "spread_position": "balanced",
+  "tone_words": ["warm", "educational", "community"],
+  "rationale": "Bloom's sweet spot: warm wheat/honey tones + deep green (growth, land), paired with readable sans serif. Feels prestige + approachable. Room for people, process, story. Supports both e-commerce and café.",
+  "imagery_direction": ["fermentation in progress (dough close-ups)", "hands kneading/shaping", "sourcing — farms, wheat fields", "café seating (people)"],
+  "board_html": "moodboard-2.html",
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#d4a574", "600": "#b8885a", "50": "#f4ede5" },
+      "accent": { "DEFAULT": "#3d5a47", "600": "#2d4635" },
+      "ink": "#2c2c2c",
+      "surface": "#fefdfb",
+      "muted": "#6b7569"
+    },
+    "fontFamily": {
+      "heading": ["Fraunces", "Georgia", "serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3.25rem", "h2": "2rem" },
+    "borderRadius": { "DEFAULT": "0.75rem", "lg": "1rem" },
+    "spacing": { "section": "5.5rem" }
+  }
+}

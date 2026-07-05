@@ -1,0 +1,53 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 7,
+  "generated_at": "2026-07-05T06:22:55.892Z",
+  "generated_by": "claude-code",
+  "vocabVersions": {
+    "scopeTiers": "1.0.0",
+    "blockTypes": "1.0.0",
+    "designTokens": "1.0.0"
+  },
+  "scope_tier": "T3",
+  "stack": {
+    "frontend": "Static HTML (Astro-equivalent renderers; production skill uses Astro)",
+    "styling": "Tailwind theme.extend from tokens (tailwind.config.mjs) + generated CSS vars",
+    "backend": "Cal.com booking + Cloudflare Worker (contact form)",
+    "cms": null,
+    "hosting_target": "Cloudflare Pages"
+  },
+  "staging_url": null,
+  "site_dir": "site/",
+  "components": [
+    "contact-form",
+    "cta-band",
+    "faq",
+    "feature-grid",
+    "feature-split",
+    "footer",
+    "hero",
+    "pricing",
+    "rich-text",
+    "team",
+    "testimonial"
+  ],
+  "integrations": [
+    {
+      "name": "Cal.com",
+      "purpose": "Online booking (mobile-first)"
+    },
+    {
+      "name": "Cloudflare Worker",
+      "purpose": "Contact form submission handler"
+    }
+  ],
+  "env_vars": [
+    "CALCOM_API_KEY",
+    "CONTACT_FORM_WEBHOOK"
+  ],
+  "known_limitations": [
+    "Static renderers stand in for Astro components (identical block→component mapping).",
+    "Booking + form handler are declared integrations, not wired in this test build.",
+    "Imagery is placeholder notes: fermentation in progress (dough close-ups); hands kneading/shaping"
+  ]
+}

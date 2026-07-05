@@ -1,0 +1,26 @@
+{
+  "client_slug": "bloom-bakery",
+  "checkpoint": "B",
+  "status": "approved",
+  "decided_at": "2026-07-05T07:16:24.251Z",
+  "approver": "you",
+  "notes": "re-approved after client_name addition",
+  "reviewed_artifacts": [
+    {
+      "path": "artifacts/05-selected-direction.json",
+      "sha256": "e4f0d8ddb5fb347cf99dc81f3925badd2a935203364474769c75e4caf980143c"
+    },
+    {
+      "path": "artifacts/06-copy-deck.json",
+      "sha256": "907f151711264e0af39897a09627cd78ec56c69d13e1c33fc79956732d75dac4"
+    },
+    {
+      "path": "artifacts/06-build-brief.json",
+      "sha256": "73e313d220eb5e8374b526f664430299554f1c915addd4dd1c6329177a8d23ab"
+    },
+    {
+      "path": "artifacts/06-deployment-waves.json",
+      "sha256": "53c9347e5702edbb32d997c9d0b19a67d5a42929a516adf07737a35f3ec90015"
+    }
+  ]
+}

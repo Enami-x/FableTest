@@ -1,0 +1,30 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 5,
+  "generated_at": "2026-07-05T17:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "option": 1,
+  "label": "Craft Minimalist",
+  "spread_position": "conventional",
+  "tone_words": ["artisanal", "minimal", "timeless"],
+  "rationale": "Poilâne-inspired: off-white, charcoal, soft natural light. Minimal type, generous whitespace. Feels prestige but cold — safe but risks blending with Gail's.",
+  "imagery_direction": ["close-up crumb shots in natural light", "bare workspace (no people)", "sourcing farms (documentary style)", "finished loaves on wood"],
+  "board_html": "moodboard-1.html",
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#f5f3ed", "600": "#e8e4d8", "50": "#faf9f7" },
+      "accent": { "DEFAULT": "#2a2a2a", "600": "#1a1a1a" },
+      "ink": "#1a1a1a",
+      "surface": "#ffffff",
+      "muted": "#7a7a7a"
+    },
+    "fontFamily": {
+      "heading": ["Garamond", "Georgia", "serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3rem", "h2": "1.875rem" },
+    "borderRadius": { "DEFAULT": "0rem", "lg": "0rem" },
+    "spacing": { "section": "5rem" }
+  }
+}

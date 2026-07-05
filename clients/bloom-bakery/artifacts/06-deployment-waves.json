@@ -1,0 +1,45 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 6,
+  "generated_at": "2026-07-05T18:45:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "scopeTiers": "1.0.0", "blockTypes": "1.0.0" },
+  "scope_tier": "T3",
+  "production_url_strategy": {
+    "mode": "production-domain",
+    "domain": "bloombakery.com",
+    "redirect_plan": "Shopify → Bloom (Phase 2 migration plan TBD)"
+  },
+  "waves": [
+    {
+      "wave_id": "wave-1",
+      "label": "Core Brand & Story",
+      "status": "planned",
+      "pages": ["/", "/sourcing", "/about", "/contact", "/privacy", "/cookies", "/terms"],
+      "components": ["hero", "feature-grid", "feature-split", "testimonial", "rich-text", "footer", "contact-form"],
+      "integrations": [],
+      "deploy_target": "production",
+      "depends_on": null,
+      "staging_url": null,
+      "descope_reason": null
+    },
+    {
+      "wave_id": "wave-2",
+      "label": "Commerce & Booking",
+      "status": "planned",
+      "pages": ["/shop", "/cafe", "/catering"],
+      "components": ["pricing", "contact-form", "faq", "cta-band", "feature-grid"],
+      "integrations": ["Snipcart (pre-order e-commerce)", "Cal.com (café booking)", "Stripe (payment)"],
+      "deploy_target": "production",
+      "depends_on": "wave-1",
+      "staging_url": null,
+      "descope_reason": null
+    }
+  ],
+  "post_launch_enhancements": [
+    "Email newsletter signup (Mailchimp integration)",
+    "Review aggregation (baked goods reviews)",
+    "Inventory sync from bakery management system"
+  ]
+}
+

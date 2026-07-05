@@ -5,6 +5,7 @@
   "required": ["client_slug", "stage", "generated_at", "generated_by", "vocabVersions", "scope_tier", "design", "copy"],
   "properties": {
     "client_slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "client_name": { "type": "string" },
     "stage": { "const": 6 },
     "generated_at": { "type": "string", "format": "date-time" },
     "generated_by": { "type": "string", "enum": ["skill", "manual-fallback", "claude-code"] },

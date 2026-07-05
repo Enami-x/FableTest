@@ -1,0 +1,27 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 4,
+  "generated_at": "2026-07-05T16:15:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "scopeTiers": "1.0.0" },
+  "audience_profile": {
+    "demographics": "Food-conscious, 25–50, North London + commuters, food professionals and home bread-bakers",
+    "sophistication": "high",
+    "decision_drivers": ["ingredient transparency", "taste proof (reviews, visual)", "convenience (booking, delivery)", "story/community"],
+    "objections": ["price vs supermarket", "availability/sellout", "travel/parking", "no café guarantee"]
+  },
+  "positioning_angle": "London's sourdough story: slow-fermented, transparently sourced, séjour-style café. Prestige but warm.",
+  "brand_voice_guardrails": [
+    "Educational without gatekeeping — explain fermentation science in plain language, not jargon",
+    "Warm and community-first; avoid corporate/scaled tone (don't sound like Gail's)",
+    "Show the craft — fermentation times, sourcing details, team passion. Prove it."
+  ],
+  "scope_tier": "T3",
+  "content_inventory": {
+    "exists": ["TikTok baking videos (sourced)", "team photos", "supplier/farm photos", "customer testimonials"],
+    "to_write": ["fermentation story (48-hour timeline, temperature, sourcing narrative)", "product descriptions (tasting notes, ingredients per item)", "café story (why séjour seating, reservation flow)", "wholesale/catering info", "all SEO metadata", "gift card messaging"]
+  },
+  "checkpoint_edits": [
+    "Reviewer confirmed T3 and Shopify migration appetite at Checkpoint A."
+  ]
+}

@@ -1,0 +1,20 @@
+---
+import Button from "../Button.astro";
+import Placeholder from "../Placeholder.astro";
+const { block } = Astro.props;
+---
+
+<section class="reveal section">
+  <div class="container-page grid gap-10 md:grid-cols-2 md:items-center">
+    <div>
+      <h1 class="text-4xl font-heading leading-[1.05] text-ink md:text-hero">{block.heading}</h1>
+      {block.subhead && <p class="mt-5 text-lg leading-relaxed text-muted">{block.subhead}</p>}
+      {block.cta && (
+        <div class="mt-8">
+          <Button href={block.cta.href}>{block.cta.label}</Button>
+        </div>
+      )}
+    </div>
+    {block.media_hint && <Placeholder alt={block.media_hint} ratio="4/3" />}
+  </div>
+</section>

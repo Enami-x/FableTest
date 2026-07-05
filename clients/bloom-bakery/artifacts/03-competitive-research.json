@@ -1,0 +1,65 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 3,
+  "generated_at": "2026-07-05T15:45:00Z",
+  "generated_by": "claude-code",
+  "competitors": [
+    {
+      "name": "Gail's Bakery",
+      "url": "https://gailsbread.co.uk",
+      "tier": "direct",
+      "design_notes": "Polished Squarespace; strong imagery; shop is integrated but buried. Feels corporate / scaled.",
+      "messaging_themes": ["award-winning", "sourdough heritage", "natural ingredients"],
+      "features": ["online shop (limited selection)", "multiple locations", "no booking", "no story depth"],
+      "screenshot_ref": null,
+      "source": "auto"
+    },
+    {
+      "name": "Poilâne (Paris)",
+      "url": "https://poilane.com",
+      "tier": "aspirational",
+      "design_notes": "Minimal, French elegance. Story-first: wood-fired oven, 80-year heritage, fermentation detail. No online shop.",
+      "messaging_themes": ["heritage", "craft", "tradition", "slow food"],
+      "features": ["story / history", "no e-commerce", "prestige positioning"],
+      "screenshot_ref": null,
+      "source": "manual"
+    },
+    {
+      "name": "Borough Market (collective vendors)",
+      "url": "https://www.boroughmarket.org.uk",
+      "tier": "adjacent",
+      "design_notes": "Community-focused, discovery-driven. Bakery vendors are lost in the mix. No individual branding.",
+      "messaging_themes": ["artisanal", "local", "quality"],
+      "features": ["marketplace", "no individual site", "community curation"],
+      "screenshot_ref": null,
+      "source": "auto"
+    },
+    {
+      "name": "Brick Lane Bread Co",
+      "tier": "direct",
+      "url": null,
+      "design_notes": "Small, casual; Wix site; strong Instagram but no online ordering or story.",
+      "messaging_themes": ["neighbourhood", "authentic"],
+      "features": ["Instagram-forward", "no shop", "word-of-mouth only"],
+      "screenshot_ref": null,
+      "source": "manual"
+    }
+  ],
+  "patterns": {
+    "table_stakes": ["sourdough or heritage baking claim", "good imagery (crumb shots, product)", "story mention (fermentation, sourcing)"],
+    "conventions": ["hero image of bread/pastry", "about section with baking philosophy", "link to shop (if any)", "contact form"],
+    "cliches_to_avoid": ["generic 'artisanal' without proof", "stock photos of happy bakers", "weak story (just 'fresh ingredients' with no sourcing detail)"]
+  },
+  "positioning_gaps": [
+    "Gail's is scaled and corporate; no competitor leans hard into the education angle (fermentation science, sourcing transparency)",
+    "No direct competitor makes café/seating visible (Bloom has unique asset: the séjour)",
+    "Most competitors hide e-commerce or have clunky shops; pre-order + gift card positioning is open",
+    "No London competitor aspires to Poilâne's minimalist prestige (opportunity to own 'London's Poilâne')"
+  ],
+  "audience_profile": {
+    "demographics": "Food-conscious, 25–50, North London + commuters, mix of home cooks and food professionals",
+    "sophistication": "high",
+    "decision_drivers": ["ingredient transparency (organic, local)", "taste proof (reviews, visual)", "convenience (booking, delivery)", "story/community"],
+    "objections": ["price vs. supermarket", "availability (what if my choice is sold out)", "travel/parking effort", "no café seating guarantee"]
+  }
+}

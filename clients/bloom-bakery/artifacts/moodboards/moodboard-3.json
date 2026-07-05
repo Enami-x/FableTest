@@ -1,0 +1,30 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 5,
+  "generated_at": "2026-07-05T17:00:00Z",
+  "generated_by": "claude-code",
+  "vocabVersions": { "designTokens": "1.0.0" },
+  "option": 3,
+  "label": "TikTok Youthful",
+  "spread_position": "bold",
+  "tone_words": ["playful", "bold", "youthful"],
+  "rationale": "Mirrors their viral energy: saturated peach + black + teal, tight geometric sans. Dynamic, community-forward. Risks overshadowing the product; better for reaching younger buyers but alienates purists.",
+  "imagery_direction": ["dynamic action shots (kneading, pouring, molding)", "candid team moments", "product in context (person eating, holding)", "bright natural light (trendy lighting)"],
+  "board_html": "moodboard-3.html",
+  "tokens": {
+    "colors": {
+      "brand": { "DEFAULT": "#ff8c42", "600": "#e67a2a", "50": "#fff4ed" },
+      "accent": { "DEFAULT": "#1a4d5c", "600": "#0d3844" },
+      "ink": "#0f0f0f",
+      "surface": "#ffffff",
+      "muted": "#5a5a5a"
+    },
+    "fontFamily": {
+      "heading": ["Space Grotesk", "sans-serif"],
+      "body": ["Inter", "sans-serif"]
+    },
+    "fontSize": { "hero": "3.75rem", "h2": "2.25rem" },
+    "borderRadius": { "DEFAULT": "0.5rem", "lg": "1rem" },
+    "spacing": { "section": "6rem" }
+  }
+}

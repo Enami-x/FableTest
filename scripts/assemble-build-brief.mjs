@@ -3,8 +3,9 @@
 // copy deck, and the scope tier — the single input contract for Stage 7. Keeps the
 // brief mechanically in sync with its sources. Usage:
 //   node scripts/assemble-build-brief.mjs <slug>
-import { readFileSync, writeFileSync } from "node:fs";
-import { artifactPath } from "./lib/client-paths.mjs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { artifactPath, clientDir } from "./lib/client-paths.mjs";
 import { validate } from "./lib/schema-validate.mjs";
 import { currentVersions } from "./lib/vocab.mjs";
 
@@ -16,8 +17,17 @@ const direction = read("04-direction-inputs.json");
 const selected = read("05-selected-direction.json");
 const copy = read("06-copy-deck.json");
 
+// Display name for headers/footers/titles: prefer intake.json's name, else titleize
+// the slug ("bloom-bakery" → "Bloom Bakery").
+const intakePath = join(clientDir(slug), "intake.json");
+const titleize = (s) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const clientName = existsSync(intakePath)
+  ? (JSON.parse(readFileSync(intakePath, "utf8")).name || titleize(slug))
+  : titleize(slug);
+
 const brief = {
   client_slug: slug,
+  client_name: clientName,
   stage: 6,
   generated_at: new Date().toISOString(),
   generated_by: "claude-code",

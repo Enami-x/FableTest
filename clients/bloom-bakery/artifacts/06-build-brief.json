@@ -1,0 +1,672 @@
+{
+  "client_slug": "bloom-bakery",
+  "client_name": "Bloom Bakery",
+  "stage": 6,
+  "generated_at": "2026-07-05T07:16:22.876Z",
+  "generated_by": "claude-code",
+  "vocabVersions": {
+    "scopeTiers": "1.0.0",
+    "blockTypes": "1.0.0",
+    "designTokens": "1.0.0"
+  },
+  "scope_tier": "T3",
+  "design": {
+    "tokens": {
+      "colors": {
+        "brand": {
+          "50": "#f4ede5",
+          "600": "#b8885a",
+          "DEFAULT": "#d4a574"
+        },
+        "accent": {
+          "600": "#2d4635",
+          "DEFAULT": "#3d5a47"
+        },
+        "ink": "#2c2c2c",
+        "surface": "#fefdfb",
+        "muted": "#6b7569"
+      },
+      "fontFamily": {
+        "heading": [
+          "Fraunces",
+          "Georgia",
+          "serif"
+        ],
+        "body": [
+          "Inter",
+          "sans-serif"
+        ]
+      },
+      "fontSize": {
+        "hero": "3.25rem",
+        "h2": "2rem"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.75rem",
+        "lg": "1rem"
+      },
+      "spacing": {
+        "section": "5.5rem"
+      }
+    },
+    "imagery_direction": [
+      "fermentation in progress (dough close-ups)",
+      "hands kneading/shaping",
+      "sourcing — farms, wheat fields",
+      "café seating (people)"
+    ]
+  },
+  "copy": {
+    "pages": [
+      {
+        "slug": "/",
+        "title": "Home",
+        "purpose": "Land on the story, invite to pre-order or visit the café.",
+        "priority": 1,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "hero",
+            "heading": "Slow-fermented sourdough, transparently sourced.",
+            "subhead": "48-hour fermentation. Organic flour from Hodmedods (Norfolk). Café séjour every weekend. Pre-order yours.",
+            "cta": {
+              "label": "Pre-order now",
+              "href": "/shop"
+            },
+            "media_hint": "Overhead shot of finished loaves on a wooden board, warm golden light."
+          },
+          {
+            "block_type": "feature-grid",
+            "heading": "How Bloom works",
+            "items": [
+              {
+                "heading": "48-hour fermentation",
+                "body": "Cold bulk rise develops flavor and digestibility. Not fast food."
+              },
+              {
+                "heading": "Traced sourcing",
+                "body": "Organic flour from our partners at Hodmedods. You know the farm."
+              },
+              {
+                "heading": "Café séjour",
+                "body": "Weekend tables reserved ahead. Fresh bread, good coffee, your time."
+              }
+            ]
+          },
+          {
+            "block_type": "feature-split",
+            "heading": "Why fermentation time matters",
+            "body": "Long fermentation breaks down phytic acid, making nutrients available and easier to digest. It also builds flavor. Bloom's sourdough is pre-fermented for 48 hours because we believe bread is worth the wait. Commercial bakeries rush it to 4 hours. We don't.",
+            "cta": {
+              "label": "Learn more",
+              "href": "/sourcing"
+            },
+            "media_hint": "Time-lapse of dough rising in a banneton, warm studio lighting."
+          },
+          {
+            "block_type": "testimonial",
+            "items": [
+              {
+                "quote": "The crumb is insane. Once you taste 48-hour fermentation, supermarket bread tastes like air.",
+                "attribution": "Sam, bread enthusiast"
+              },
+              {
+                "quote": "I pre-order every week. The weekend séjour is my favorite part of the week.",
+                "attribution": "Priya, café regular"
+              }
+            ]
+          },
+          {
+            "block_type": "cta-band",
+            "heading": "Ready to taste the difference?",
+            "body": "Pre-orders close Thursdays at 5 PM for Friday pickup/delivery.",
+            "cta": {
+              "label": "Pre-order",
+              "href": "/shop"
+            }
+          },
+          {
+            "block_type": "footer",
+            "items": [
+              {
+                "nav": [
+                  "Shop",
+                  "Sourcing",
+                  "Café",
+                  "Catering",
+                  "About",
+                  "Contact"
+                ]
+              },
+              {
+                "legal": [
+                  "Privacy",
+                  "Terms",
+                  "Cookies"
+                ]
+              },
+              {
+                "contact": "hello@bloombakery.com · +44 20 8123 4567 · Hackney, London"
+              }
+            ]
+          }
+        ],
+        "seo": {
+          "title": "Bloom Bakery — 48-hour sourdough, London",
+          "description": "Slow-fermented sourdough, traceable sourcing, weekend café séjour. Pre-order organic bread from Hackney.",
+          "target_phrases": [
+            "sourdough London",
+            "organic bread Hackney",
+            "fermented bread"
+          ]
+        }
+      },
+      {
+        "slug": "/shop",
+        "title": "Shop",
+        "purpose": "Browse products, pre-order, add gift cards to cart.",
+        "priority": 1,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "Pre-order your bread",
+            "body": "Orders close Thursday 5 PM for Friday pickup or Monday delivery. Weekend bread is baked fresh Friday night."
+          },
+          {
+            "block_type": "feature-grid",
+            "heading": "Sourdough varieties",
+            "items": [
+              {
+                "heading": "Classic Bloom",
+                "body": "White sourdough, 800g. Mild tang, open crumb. All-rounder."
+              },
+              {
+                "heading": "Rye & Bloom",
+                "body": "40% Hodmedods rye, 800g. Nuttier, earthier. Great for dark toast."
+              },
+              {
+                "heading": "Spelt Bloom",
+                "body": "Ancient grain blend, 750g. Lighter than rye, subtle sweet notes."
+              }
+            ]
+          },
+          {
+            "block_type": "pricing",
+            "heading": "Sourdough + gift cards",
+            "items": [
+              {
+                "name": "Classic Bloom",
+                "price": "£6.50",
+                "features": [
+                  "800g",
+                  "white sourdough",
+                  "organic flour"
+                ],
+                "cta": {
+                  "label": "Pre-order",
+                  "href": "#"
+                }
+              },
+              {
+                "name": "Rye & Bloom",
+                "price": "£7.50",
+                "features": [
+                  "800g",
+                  "40% rye",
+                  "nutty"
+                ],
+                "cta": {
+                  "label": "Pre-order",
+                  "href": "#"
+                }
+              },
+              {
+                "name": "Gift card",
+                "price": "£20–£100",
+                "features": [
+                  "redeemable in-shop",
+                  "café séjour or bread"
+                ],
+                "cta": {
+                  "label": "Buy gift card",
+                  "href": "#"
+                }
+              }
+            ]
+          },
+          {
+            "block_type": "faq",
+            "heading": "Shop questions",
+            "items": [
+              {
+                "q": "When do I pick up or receive delivery?",
+                "a": "Friday pickup at the Hackney café, or Monday delivery via Citysprint (postcode dependent). Orders close Thursday 5 PM."
+              },
+              {
+                "q": "Do you offer wholesale?",
+                "a": "Yes. Email hello@bloombakery.com for corporate catering and wholesale inquiries."
+              }
+            ]
+          }
+        ],
+        "seo": {
+          "title": "Pre-order Sourdough | Bloom Bakery",
+          "description": "Pre-order 48-hour fermented sourdough. Organic flour, Friday pickup or Monday delivery.",
+          "target_phrases": [
+            "sourdough pre-order London",
+            "organic sourdough online"
+          ]
+        }
+      },
+      {
+        "slug": "/cafe",
+        "title": "Café Séjour",
+        "purpose": "Explain and book the weekend café experience.",
+        "priority": 2,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "Bloom café séjour",
+            "body": "Friday 4–7 PM, Saturday–Sunday 10 AM–4 PM. Reserved tables, fresh bread, espresso, and time. No queue, no rush."
+          },
+          {
+            "block_type": "feature-grid",
+            "heading": "What's included",
+            "items": [
+              {
+                "heading": "Reserved table (2–4 people)",
+                "body": "Your own space, no waiting. Arrive anytime during hours."
+              },
+              {
+                "heading": "Fresh bread + spreads",
+                "body": "Today's bake. Bloom butter, housemade jam, Hodmedods honey."
+              },
+              {
+                "heading": "Coffee or tea",
+                "body": "Espresso, flat white, or loose-leaf tea from Pennies."
+              }
+            ]
+          },
+          {
+            "block_type": "contact-form",
+            "heading": "Book your séjour",
+            "fields": [
+              {
+                "name": "date",
+                "label": "Date & time",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "party_size",
+                "label": "Party size (2–4)",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": false
+              }
+            ]
+          },
+          {
+            "block_type": "pricing",
+            "heading": "Pricing",
+            "items": [
+              {
+                "name": "Séjour for 2",
+                "price": "£28",
+                "features": [
+                  "2 people",
+                  "1 hour reserved",
+                  "bread + spreads + coffee"
+                ],
+                "cta": {
+                  "label": "Book",
+                  "href": "#"
+                }
+              },
+              {
+                "name": "Séjour for 4",
+                "price": "£48",
+                "features": [
+                  "4 people",
+                  "1 hour reserved",
+                  "bread + spreads + coffee"
+                ],
+                "cta": {
+                  "label": "Book",
+                  "href": "#"
+                }
+              }
+            ]
+          }
+        ],
+        "seo": {
+          "title": "Café Séjour | Bloom Bakery Hackney",
+          "description": "Book a reserved café table at Bloom. Fresh sourdough, espresso, and your time. Friday–Sunday.",
+          "target_phrases": [
+            "café booking London",
+            "sourdough café Hackney"
+          ]
+        }
+      },
+      {
+        "slug": "/sourcing",
+        "title": "Sourcing",
+        "purpose": "Tell the fermentation + sourcing story in depth.",
+        "priority": 2,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "How we source",
+            "body": "Every ingredient matters. Bloom partners with farms and suppliers we trust, and we're transparent about why."
+          },
+          {
+            "block_type": "feature-split",
+            "heading": "Hodmedods organic flour",
+            "body": "We use Hodmedods heritage grain blends: English organic wheat, rye, and spelt grown in Norfolk. Hodmedods mills their own grain, so you know every step. No industrial commodity flour.",
+            "media_hint": "Photo of wheat field or Hodmedods mill equipment.",
+            "cta": {
+              "label": "Visit Hodmedods",
+              "href": "https://hodmedods.co.uk"
+            }
+          },
+          {
+            "block_type": "feature-split",
+            "heading": "Why 48 hours?",
+            "body": "Long, cold fermentation isn't just flavor. It makes bread more digestible by breaking down phytic acid, which binds minerals. It also lets enzymes develop, making carbs easier for your body. Fast bread (4-hour ferments) has less time to do that work. We ferment for 48 because we believe bread is food, not just calories.",
+            "media_hint": "Time-lapse of dough rising, or a close-up of the crumb structure."
+          },
+          {
+            "block_type": "faq",
+            "heading": "Sourcing questions",
+            "items": [
+              {
+                "q": "Is Bloom certified organic?",
+                "a": "Our flour is certified organic (Hodmedods). We're working toward full certification for the bakery itself — ask us about timeline."
+              },
+              {
+                "q": "Do you use salt? Sugar?",
+                "a": "Bloom uses sea salt (natural, minimal) and no added sugar. Fermentation develops sweetness naturally."
+              }
+            ]
+          }
+        ],
+        "seo": {
+          "title": "Sourcing & fermentation | Bloom Bakery",
+          "description": "How Bloom sources flour, why 48-hour fermentation matters, and what goes into every loaf.",
+          "target_phrases": [
+            "organic sourdough sourcing",
+            "fermentation process sourdough"
+          ]
+        }
+      },
+      {
+        "slug": "/catering",
+        "title": "Catering & Wholesale",
+        "purpose": "Capture corporate + wholesale inquiries.",
+        "priority": 3,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "Catering & wholesale",
+            "body": "Bloom supplies sourdough and bread platters for corporate events, venues, and retail. Minimum orders apply."
+          },
+          {
+            "block_type": "feature-grid",
+            "heading": "Options",
+            "items": [
+              {
+                "heading": "Event catering",
+                "body": "Bread platters, rolls, pre-cut servings for 50–500 guests. Delivery available."
+              },
+              {
+                "heading": "Wholesale accounts",
+                "body": "Ongoing supply to cafes, restaurants, markets. Pricing by volume and frequency."
+              },
+              {
+                "heading": "Custom orders",
+                "body": "Bespoke fermentation times, grain blends, or quantities. Ask."
+              }
+            ]
+          },
+          {
+            "block_type": "contact-form",
+            "heading": "Catering inquiry",
+            "fields": [
+              {
+                "name": "org_name",
+                "label": "Organization / venue",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "inquiry",
+                "label": "What do you need?",
+                "type": "textarea",
+                "required": true
+              }
+            ]
+          }
+        ],
+        "seo": {
+          "title": "Catering & wholesale | Bloom Bakery",
+          "description": "Organic sourdough for corporate events and wholesale accounts. Hackney, London.",
+          "target_phrases": [
+            "bread catering London",
+            "sourdough wholesale"
+          ]
+        }
+      },
+      {
+        "slug": "/about",
+        "title": "About",
+        "purpose": "Team + origin story.",
+        "priority": 3,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "About Bloom",
+            "body": "Bloom started in 2020 when Sam, a food scientist, was frustrated by the state of mass-produced bread. She taught herself sourdough fermentation, partnered with Hodmedods (organic farmers), and started baking in a shared kitchen. Two years later, Bloom is a community of bread enthusiasts, and we're still baking the same way: slowly, carefully, transparently."
+          },
+          {
+            "block_type": "team",
+            "heading": "The team",
+            "items": [
+              {
+                "name": "Sam Chen",
+                "role": "Founder & baker",
+                "media_hint": "Headshot of Sam in the kitchen."
+              },
+              {
+                "name": "Priya Sharma",
+                "role": "Café manager",
+                "media_hint": "Headshot of Priya."
+              }
+            ]
+          },
+          {
+            "block_type": "testimonial",
+            "items": [
+              {
+                "quote": "Sam's passion for fermentation is contagious. Every loaf is a small art object.",
+                "attribution": "Hodmedods, partner farm"
+              }
+            ]
+          }
+        ],
+        "seo": {
+          "title": "About Bloom Bakery",
+          "description": "Sam's story: from home baker to London's slowest sourdough, partnered with organic farmers.",
+          "target_phrases": [
+            "sourdough baker London",
+            "artisan bread Hackney"
+          ]
+        }
+      },
+      {
+        "slug": "/contact",
+        "title": "Contact",
+        "purpose": "General inquiries.",
+        "priority": 2,
+        "is_legal": false,
+        "blocks": [
+          {
+            "block_type": "contact-form",
+            "heading": "Get in touch",
+            "fields": [
+              {
+                "name": "name",
+                "label": "Your name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "name": "email",
+                "label": "Email",
+                "type": "email",
+                "required": true
+              },
+              {
+                "name": "message",
+                "label": "How can we help?",
+                "type": "textarea",
+                "required": true
+              }
+            ]
+          },
+          {
+            "block_type": "rich-text",
+            "body": "Or email hello@bloombakery.com, call +44 20 8123 4567, or find us at the Hackney café Friday–Sunday."
+          }
+        ],
+        "seo": {
+          "title": "Contact Bloom Bakery",
+          "description": "Email, phone, or visit Bloom in Hackney.",
+          "target_phrases": [
+            "contact sourdough bakery London"
+          ]
+        }
+      },
+      {
+        "slug": "/privacy",
+        "title": "Privacy Policy",
+        "purpose": "UK GDPR privacy notice.",
+        "priority": 5,
+        "is_legal": true,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "Privacy Policy",
+            "body": "TEMPLATE (UK GDPR) — describes personal data collection, lawful basis, retention, and data-subject rights. Bakery-specific fields filled from intake. Not legal advice."
+          }
+        ],
+        "seo": {
+          "title": "Privacy Policy | Bloom Bakery",
+          "description": "How Bloom Bakery handles your data under UK GDPR."
+        }
+      },
+      {
+        "slug": "/terms",
+        "title": "Terms of Service",
+        "purpose": "Pre-order, café booking, catering terms.",
+        "priority": 5,
+        "is_legal": true,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "Terms of Service",
+            "body": "TEMPLATE — pre-order cutoff (Thursday 5 PM), café booking cancellation (24h notice), catering lead time (10 days). Not legal advice."
+          }
+        ],
+        "seo": {
+          "title": "Terms | Bloom Bakery",
+          "description": "Pre-order, booking, and catering terms."
+        }
+      },
+      {
+        "slug": "/cookies",
+        "title": "Cookie Notice",
+        "purpose": "PECR cookie notice.",
+        "priority": 5,
+        "is_legal": true,
+        "blocks": [
+          {
+            "block_type": "rich-text",
+            "heading": "Cookie Notice",
+            "body": "TEMPLATE (UK PECR) — cookies used (essential, analytics), consent handling. Not legal advice."
+          }
+        ],
+        "seo": {
+          "title": "Cookie Notice | Bloom Bakery",
+          "description": "Cookies used by the Bloom website."
+        }
+      }
+    ],
+    "voice_notes": {
+      "do": [
+        "Show the fermentation process (time, temperature, science)",
+        "Use 'we' — community voice",
+        "Explain why, not just what (why 48 hours, why Hodmedods, why séjour)"
+      ],
+      "dont": [
+        "Corporate speak (avoid 'delivering excellence')",
+        "Stock photos or generic baking images",
+        "Hide the craft (keep it transparent and detailed)"
+      ]
+    },
+    "legal_pages": [
+      {
+        "slug": "/privacy",
+        "template_source": "UK-GDPR-standard-v2",
+        "jurisdiction": "UK (GDPR)",
+        "fields_filled": [
+          "controller (Bloom Bakery Ltd)",
+          "contact email",
+          "data categories (customer orders, café bookings)"
+        ],
+        "review_status": "template-unreviewed"
+      },
+      {
+        "slug": "/terms",
+        "template_source": "ecommerce-preorder-v1",
+        "jurisdiction": "UK",
+        "fields_filled": [
+          "pre-order cutoff",
+          "delivery terms",
+          "catering lead time"
+        ],
+        "review_status": "template-unreviewed"
+      },
+      {
+        "slug": "/cookies",
+        "template_source": "UK-PECR-v1",
+        "jurisdiction": "UK (PECR)",
+        "fields_filled": [
+          "analytics provider"
+        ],
+        "review_status": "template-unreviewed"
+      }
+    ]
+  }
+}

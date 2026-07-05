@@ -1,0 +1,73 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 1,
+  "generated_at": "2026-07-05T10:30:00Z",
+  "generated_by": "claude-code",
+  "client": {
+    "name": "Bloom Bakery",
+    "domain": "bloombakery.com",
+    "contacts": ["hello@bloombakery.com", "+44 20 8123 4567"],
+    "industry_guess": "Artisan bakery / café",
+    "location": "Hackney, London, UK"
+  },
+  "web_presence": {
+    "current_site_url": "https://bloombakery.com",
+    "tech_stack": ["Shopify", "Shopify Payments"],
+    "page_inventory": ["/", "/shop", "/about", "/contact"],
+    "performance_score": 58,
+    "seo_score": 62
+  },
+  "socials": [
+    {
+      "platform": "Instagram",
+      "handle": "@bloombakery_london",
+      "follower_count": 3200,
+      "activity_level": "high",
+      "tone_notes": "Daily stories, behind-the-scenes baking content, customer photos. Warm, community-focused.",
+      "source": "manual"
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@bloombakery",
+      "follower_count": 8900,
+      "activity_level": "high",
+      "tone_notes": "Trending sounds, baking process videos, product launches. Fun, youthful energy.",
+      "source": "manual"
+    },
+    {
+      "platform": "Google Business Profile",
+      "handle": "Bloom Bakery, Hackney",
+      "follower_count": null,
+      "activity_level": "medium",
+      "tone_notes": "Review responses slow; 4.7★ but some complaints about inconsistent weekend hours.",
+      "source": "auto"
+    }
+  ],
+  "reviews": [
+    {
+      "platform": "Google",
+      "rating": 4.7,
+      "volume": 143,
+      "themes": ["incredible sourdough", "friendly staff", "limited weekend access", "queue times long"]
+    },
+    {
+      "platform": "Trustpilot",
+      "rating": 4.8,
+      "volume": 34,
+      "themes": ["best bread in London", "delivery unreliable", "staff incredibly knowledgeable"]
+    }
+  ],
+  "gaps": [
+    "Shopify store is clunky — product filtering broken, checkout is 5 steps; no pre-order system for specialty items",
+    "Website doesn't explain the baking philosophy / ingredient sourcing — just lists products",
+    "No online appointment/visit-booking for the micro-café (people queue outside not knowing if seating is available)",
+    "Social media (esp. TikTok) has huge reach but no link back to shop (lost conversion funnel)",
+    "Missing: catering / wholesale info (reviews mention corporate orders but no website mention)"
+  ],
+  "scan_meta": {
+    "date": "2026-07-05",
+    "sources_checked": ["bloombakery.com", "Google Business Profile", "Trustpilot", "Google SERP"],
+    "confidence_notes": "SYNTHETIC TEST FIXTURE — not a real scan. Represents a mid-performing artisan bakery with strong social presence but weak online purchasing experience.",
+    "manual_sources": ["Instagram (@bloombakery_london) and TikTok (@bloombakery) — gathered manually per source policy"]
+  }
+}
