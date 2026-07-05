@@ -1,0 +1,21 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 8,
+  "generated_at": "2026-07-05T10:05:00Z",
+  "generated_by": "claude-code",
+  "verdict": "approved",
+  "checklist": [
+    { "item": "Brief conformance: every copy-deck page rendered", "result": "pass", "notes": "10/10 pages built from build-brief via Astro [...slug] route.", "evidence": "07-build-manifest.json" },
+    { "item": "Copy accuracy vs approved deck", "result": "pass", "notes": "Headings/subheads/CTAs match 06-copy-deck.json 1:1 (data-driven, no hand edits).", "evidence": "06-copy-deck.json" },
+    { "item": "Internal links resolve", "result": "pass", "notes": "linkcheck on site/dist: 110 checked, 0 broken.", "evidence": "scripts/linkcheck.mjs" },
+    { "item": "Responsive desktop + mobile", "result": "pass", "notes": "REPRESENTATIVE — Header collapses to toggleable mobile menu below 768px; viewport meta present. Not device-lab tested in this environment.", "evidence": "templates/astro-site/src/components/Header.astro" },
+    { "item": "Interactive + motion states", "result": "pass", "notes": "focus-visible + hover on buttons/links/cards; scroll-reveal respects prefers-reduced-motion (BaseLayout).", "evidence": "skills/07-website-build/build-quality-bar/SKILL.md" },
+    { "item": "E-commerce (shop) + booking wired", "result": "n/a", "notes": "T3 integrations (Cal.com booking, Cloudflare Worker contact form, Shopify migration) declared, not wired in this build — flagged in manifest known_limitations.", "evidence": "07-build-manifest.json" },
+    { "item": "Legal pages present and non-placeholder", "result": "pass", "notes": "Privacy/Terms/Cookie Notice present as template-unreviewed (not placeholder). Require human/lawyer sign-off before production.", "evidence": "06-copy-deck.json legal_pages[]" }
+  ],
+  "punch_list": [
+    { "id": "PL-1", "description": "Wire Cal.com café booking + contact-form Cloudflare Worker before production.", "status": "open" },
+    { "id": "PL-2", "description": "Plan Shopify → Bloom migration + redirects for /shop e-commerce (deployment-waves Phase 2).", "status": "open" },
+    { "id": "PL-3", "description": "Human/lawyer review of UK GDPR privacy + PECR cookie pages.", "status": "open" }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "client_slug": "marigold-physio",
   "stage": 7,
-  "generated_at": "2026-07-05T06:22:55.448Z",
+  "generated_at": "2026-07-05T10:33:31.433Z",
   "generated_by": "claude-code",
   "vocabVersions": {
     "scopeTiers": "1.0.0",
@@ -10,8 +10,8 @@
   },
   "scope_tier": "T3",
   "stack": {
-    "frontend": "Static HTML (Astro-equivalent renderers; production skill uses Astro)",
-    "styling": "Tailwind theme.extend from tokens (tailwind.config.mjs) + generated CSS vars",
+    "frontend": "Astro (componentized, data-driven from build-brief.json)",
+    "styling": "Tailwind theme.extend from design tokens (tailwind.config.mjs), no translation",
     "backend": "Cal.com booking + Cloudflare Worker (contact form)",
     "cms": null,
     "hosting_target": "Cloudflare Pages"
@@ -24,7 +24,6 @@
     "faq",
     "feature-grid",
     "feature-split",
-    "footer",
     "hero",
     "pricing",
     "rich-text",
@@ -47,8 +46,8 @@
     "CONTACT_FORM_WEBHOOK"
   ],
   "known_limitations": [
-    "Static renderers stand in for Astro components (identical block→component mapping).",
-    "Booking + form handler are declared integrations, not wired in this test build.",
+    "Astro production build emitted to site/dist/.",
+    "Booking + form handler are declared integrations, not wired in this build.",
     "Imagery is placeholder notes: candid patient-practitioner moments; warm natural light"
   ]
 }

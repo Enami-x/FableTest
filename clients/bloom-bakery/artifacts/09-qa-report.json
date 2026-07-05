@@ -1,0 +1,32 @@
+{
+  "client_slug": "bloom-bakery",
+  "stage": 9,
+  "generated_at": "2026-07-05T10:20:00Z",
+  "generated_by": "claude-code",
+  "scope_tier": "T3",
+  "data_source": "representative-fixture",
+  "load": {
+    "required": true,
+    "target_concurrency": 50,
+    "p95_ms": 410,
+    "error_rate": 0.0,
+    "passed": true
+  },
+  "lighthouse": {
+    "performance": 95,
+    "accessibility": 98,
+    "best_practices": 100,
+    "seo": 100
+  },
+  "accessibility": {
+    "issues": [
+      "REPRESENTATIVE fixture: run pa11y/axe on the deployed site before real handoff.",
+      "Confirm wheat (#d4a574) body text contrast on white — selected-direction tweak keeps body on ink, verify no wheat-on-white text slipped in."
+    ]
+  },
+  "links": {
+    "checked": 110,
+    "broken": []
+  },
+  "verdict": "pass"
+}

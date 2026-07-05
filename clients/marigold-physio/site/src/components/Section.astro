@@ -1,0 +1,18 @@
+---
+// Standard section wrapper: token-based vertical rhythm (.section = py-section) plus
+// the scroll-reveal hook. Every block renders inside one of these so spacing is
+// consistent site-wide rather than ad-hoc per block.
+interface Props {
+  reveal?: boolean;
+  class?: string;
+  tone?: "default" | "accent";
+}
+const { reveal = true, class: cls = "", tone = "default" } = Astro.props;
+const toneClass = tone === "accent" ? "bg-accent text-white" : "";
+---
+
+<section class:list={["section", toneClass, reveal ? "reveal" : "", cls]}>
+  <div class="container-page">
+    <slot />
+  </div>
+</section>

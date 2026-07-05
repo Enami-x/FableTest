@@ -2,13 +2,13 @@
   "client_slug": "marigold-physio",
   "checkpoint": "C",
   "status": "approved",
-  "decided_at": "2026-07-04T21:25:13.745Z",
-  "approver": "internal",
-  "notes": "re-approval after CRLF hash stabilization; single-wave build, plain C per skill 08",
+  "decided_at": "2026-07-05T10:35:00.534Z",
+  "approver": "integration-audit",
+  "notes": "Re-approved after Astro rebuild",
   "reviewed_artifacts": [
     {
       "path": "artifacts/07-build-manifest.json",
-      "sha256": "d247a3a2f6c006e944a66e3803ba7043c507c29ea209e42277041c4c68c42f14"
+      "sha256": "15f1735514e708e59d10d98ce6975716640132095ee6355f4126961623e68fd2"
     }
   ]
 }

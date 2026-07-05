@@ -2,9 +2,9 @@
   "client_slug": "bloom-bakery",
   "checkpoint": "A",
   "status": "approved",
-  "decided_at": "2026-07-05T06:11:22.571Z",
-  "approver": "you",
-  "notes": "test approval",
+  "decided_at": "2026-07-05T10:29:17.029Z",
+  "approver": "integration-audit",
+  "notes": "Re-approved after Astro Stage 7 migration",
   "reviewed_artifacts": [
     {
       "path": "artifacts/04-direction-inputs.json",

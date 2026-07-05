@@ -9,7 +9,7 @@
     "required": true,
     "target_concurrency": 50,
     "p95_ms": 380,
-    "error_rate": 0.0,
+    "error_rate": 0,
     "passed": true
   },
   "lighthouse": {
@@ -19,10 +19,13 @@
     "seo": 100
   },
   "accessibility": {
-    "issues": ["REPRESENTATIVE fixture: run pa11y before real handoff", "Confirm colour contrast of marigold on white for any body text (kept text on ink per selected-direction tweak)"]
+    "issues": [
+      "REPRESENTATIVE fixture: run pa11y before real handoff",
+      "Confirm colour contrast of marigold on white for any body text (kept text on ink per selected-direction tweak)"
+    ]
   },
   "links": {
-    "checked": 10,
+    "checked": 90,
     "broken": []
   },
   "verdict": "pass"

@@ -1,0 +1,47 @@
+---
+interface Props {
+  brief: any;
+}
+const { brief } = Astro.props;
+const pages = brief.copy.pages.filter((p: any) => !p.is_legal);
+const legal = brief.copy.pages.filter((p: any) => p.is_legal);
+const year = new Date().getFullYear();
+const name = brief.client_name ?? brief.client_slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
+---
+
+<footer class="bg-ink text-white/80">
+  <div class="container-page grid gap-8 py-12 sm:grid-cols-3">
+    <div>
+      <div class="font-heading text-lg font-bold text-white">{name}</div>
+      <p class="mt-2 text-sm">&copy; {year}</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-white/50">Explore</h2>
+      <ul class="space-y-1">
+        {
+          pages.map((p: any) => (
+            <li>
+              <a href={p.slug} class="transition hover:text-white focus-visible:text-white">
+                {p.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-white/50">Legal</h2>
+      <ul class="space-y-1">
+        {
+          legal.map((p: any) => (
+            <li>
+              <a href={p.slug} class="transition hover:text-white focus-visible:text-white">
+                {p.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>

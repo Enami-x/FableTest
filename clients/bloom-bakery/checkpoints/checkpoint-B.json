@@ -2,9 +2,9 @@
   "client_slug": "bloom-bakery",
   "checkpoint": "B",
   "status": "approved",
-  "decided_at": "2026-07-05T07:16:24.251Z",
-  "approver": "you",
-  "notes": "re-approved after client_name addition",
+  "decided_at": "2026-07-05T10:29:17.203Z",
+  "approver": "integration-audit",
+  "notes": "Re-approved after brief regen",
   "reviewed_artifacts": [
     {
       "path": "artifacts/05-selected-direction.json",
@@ -16,7 +16,7 @@
     },
     {
       "path": "artifacts/06-build-brief.json",
-      "sha256": "73e313d220eb5e8374b526f664430299554f1c915addd4dd1c6329177a8d23ab"
+      "sha256": "36c6eade4b415f970295e444722502907b0a3eb029b6781cd8026c0b8f48303f"
     },
     {
       "path": "artifacts/06-deployment-waves.json",

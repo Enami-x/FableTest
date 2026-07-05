@@ -1,0 +1,79 @@
+---
+import Button from "./Button.astro";
+
+// Sticky header. Desktop nav is inline; below the `md` breakpoint (768px) it
+// COLLAPSES into a real toggleable menu (not just shrunken links). Primary CTA is
+// derived from the homepage hero so it stays meaningful per client.
+interface Props {
+  brief: any;
+}
+const { brief } = Astro.props;
+const pages = brief.copy.pages.filter((p: any) => !p.is_legal);
+const home = brief.copy.pages.find((p: any) => p.slug === "/");
+const hero = (home?.blocks ?? []).find((b: any) => b.block_type === "hero");
+const cta = hero?.cta;
+const brand = brief.client_name ?? brief.client_slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
+---
+
+<header class="sticky top-0 z-40 border-b border-black/5 bg-surface/90 backdrop-blur">
+  <div class="container-page flex items-center justify-between gap-4 py-4">
+    <a href="/" class="font-heading text-lg font-bold tracking-tight hover:text-accent focus-visible:text-accent"
+      >{brand}</a
+    >
+
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+      {
+        pages.map((p: any) => (
+          <a
+            href={p.slug}
+            class="text-sm font-semibold text-ink/80 transition hover:text-accent focus-visible:text-accent"
+          >
+            {p.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden md:block">
+      {cta && <Button href={cta.href}>{cta.label}</Button>}
+    </div>
+
+    <button
+      id="menu-toggle"
+      class="inline-flex items-center justify-center rounded p-2 transition hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-black/5 bg-surface md:hidden">
+    <nav class="container-page flex flex-col py-4" aria-label="Mobile">
+      {
+        pages.map((p: any) => (
+          <a href={p.slug} class="py-2 font-semibold hover:text-accent focus-visible:text-accent">
+            {p.title}
+          </a>
+        ))
+      }
+      {cta && <a href={cta.href} class="btn mt-3 bg-accent px-5 py-3 text-white hover:bg-accent-600">{cta.label}</a>}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  toggle?.addEventListener("click", () => {
+    const nowHidden = menu?.classList.toggle("hidden");
+    const open = nowHidden === false;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+</script>

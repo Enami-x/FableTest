@@ -1,0 +1,13 @@
+---
+import Section from "../Section.astro";
+import Placeholder from "../Placeholder.astro";
+const { block } = Astro.props;
+const items = block.items ?? [{}, {}, {}];
+---
+
+<Section>
+  {block.heading && <h2 class="mb-8 text-h2">{block.heading}</h2>}
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+    {items.map((i: any) => <Placeholder alt={i.alt ?? block.media_hint ?? "Gallery image"} ratio="1/1" />)}
+  </div>
+</Section>

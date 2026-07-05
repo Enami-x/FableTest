@@ -1,0 +1,41 @@
+---
+// Maps a copy-deck block_type 1:1 to its component (same contract as the pipeline's
+// block vocabulary in decisions/block-types.md). `footer` is intentionally omitted:
+// it's rendered once globally by BaseLayout, not inline per page.
+import Hero from "./blocks/Hero.astro";
+import Stats from "./blocks/Stats.astro";
+import FeatureGrid from "./blocks/FeatureGrid.astro";
+import FeatureSplit from "./blocks/FeatureSplit.astro";
+import Testimonial from "./blocks/Testimonial.astro";
+import LogoCloud from "./blocks/LogoCloud.astro";
+import Pricing from "./blocks/Pricing.astro";
+import Faq from "./blocks/Faq.astro";
+import CtaBand from "./blocks/CtaBand.astro";
+import Gallery from "./blocks/Gallery.astro";
+import Team from "./blocks/Team.astro";
+import ContactForm from "./blocks/ContactForm.astro";
+import RichText from "./blocks/RichText.astro";
+
+const map: Record<string, any> = {
+  hero: Hero,
+  stats: Stats,
+  "feature-grid": FeatureGrid,
+  "feature-split": FeatureSplit,
+  testimonial: Testimonial,
+  "logo-cloud": LogoCloud,
+  pricing: Pricing,
+  faq: Faq,
+  "cta-band": CtaBand,
+  gallery: Gallery,
+  team: Team,
+  "contact-form": ContactForm,
+  "rich-text": RichText,
+};
+
+const { block } = Astro.props;
+const Comp = map[block.block_type];
+---
+
+{Comp ? <Comp block={block} /> : block.block_type === "footer" ? null : (
+  <div class="container-page py-4 text-sm text-red-600">Unhandled block: {block.block_type}</div>
+)}

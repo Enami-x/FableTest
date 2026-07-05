@@ -1,0 +1,14 @@
+---
+// Homepage — data-driven from the approved build brief. The remaining pages use the
+// identical <BlockRenderer> loop via a [...slug].astro route, added once the homepage
+// direction is approved (built homepage-first on purpose).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BlockRenderer from "../components/BlockRenderer.astro";
+import brief from "../data/build-brief.json";
+
+const page = brief.copy.pages.find((p: any) => p.slug === "/");
+---
+
+<BaseLayout page={page} brief={brief}>
+  {page.blocks.map((block: any) => <BlockRenderer block={block} />)}
+</BaseLayout>

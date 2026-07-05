@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+
+/* Readable prose blocks (findings decks, handoff markdown, copy). */
+.prose-block h1 { @apply text-xl font-semibold mt-6 mb-2; }
+.prose-block h2 { @apply text-lg font-semibold mt-5 mb-2; }
+.prose-block h3 { @apply text-base font-semibold mt-4 mb-1; }
+.prose-block p { @apply my-2 leading-relaxed text-muted; }
+.prose-block ul { @apply list-disc pl-5 my-2 text-muted space-y-1; }
+.prose-block ol { @apply list-decimal pl-5 my-2 text-muted space-y-1; }
+.prose-block strong { @apply text-ink font-semibold; }
+.prose-block code { @apply font-mono text-sm bg-panel2 px-1 py-0.5 rounded; }
+.prose-block a { @apply text-accent underline; }
