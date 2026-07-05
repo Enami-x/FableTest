@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1783247529246-uxl7cf",
+    "timestamp": "2026-07-05T10:32:09.246Z",
+    "type": "contact",
+    "ip": "::1",
+    "name": "Pracheth",
+    "email": "pracheth@test.com",
+    "message": "Testing database storage"
+  }
+]

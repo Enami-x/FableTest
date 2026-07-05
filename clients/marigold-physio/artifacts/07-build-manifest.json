@@ -1,7 +1,7 @@
 {
   "client_slug": "marigold-physio",
   "stage": 7,
-  "generated_at": "2026-07-05T10:33:31.433Z",
+  "generated_at": "2026-07-05T09:26:35.968Z",
   "generated_by": "claude-code",
   "vocabVersions": {
     "scopeTiers": "1.0.0",
@@ -10,11 +10,11 @@
   },
   "scope_tier": "T3",
   "stack": {
-    "frontend": "Astro (componentized, data-driven from build-brief.json)",
-    "styling": "Tailwind theme.extend from design tokens (tailwind.config.mjs), no translation",
-    "backend": "Cal.com booking + Cloudflare Worker (contact form)",
+    "frontend": "Astro 4 (hybrid output) + Tailwind CSS — data-driven from build-brief.json",
+    "styling": "Tailwind theme.extend from design tokens (zero-translation token consumption)",
+    "backend": "Astro API routes (contact form + booking proxy) + Cal.com integration",
     "cms": null,
-    "hosting_target": "Cloudflare Pages"
+    "hosting_target": "Cloudflare Pages (static) + Workers (API routes)"
   },
   "staging_url": null,
   "site_dir": "site/",
@@ -24,6 +24,7 @@
     "faq",
     "feature-grid",
     "feature-split",
+    "footer",
     "hero",
     "pricing",
     "rich-text",
@@ -37,17 +38,17 @@
       "purpose": "Online booking (mobile-first)"
     },
     {
-      "name": "Cloudflare Worker",
-      "purpose": "Contact form submission handler"
+      "name": "Astro API Route",
+      "purpose": "Contact form submission handler (/api/contact)"
     }
   ],
   "env_vars": [
-    "CALCOM_API_KEY",
-    "CONTACT_FORM_WEBHOOK"
+    "CONTACT_FORM_WEBHOOK",
+    "BOOKING_URL",
+    "CALCOM_URL"
   ],
   "known_limitations": [
-    "Astro production build emitted to site/dist/.",
-    "Booking + form handler are declared integrations, not wired in this build.",
-    "Imagery is placeholder notes: candid patient-practitioner moments; warm natural light"
+    "Images are placeholder notes (media_hint) until real assets are provided.",
+    "Imagery direction: candid patient-practitioner moments; warm natural light; hands-on care close-ups"
   ]
 }

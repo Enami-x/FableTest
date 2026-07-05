@@ -1,0 +1,24 @@
+---
+// Every non-home page, generated from the build brief via the identical
+// BlockRenderer loop the homepage uses. One route → all of /shop, /cafe, /sourcing,
+// /catering, /about, /contact + the legal pages. Add a page in the copy deck and it
+// appears here automatically; no per-page markup.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BlockRenderer from "../components/BlockRenderer.astro";
+import brief from "../data/build-brief.json";
+
+export function getStaticPaths() {
+  return brief.copy.pages
+    .filter((p: any) => p.slug !== "/")
+    .map((p: any) => ({
+      params: { slug: p.slug.replace(/^\//, "") },
+      props: { page: p },
+    }));
+}
+
+const { page } = Astro.props;
+---
+
+<BaseLayout page={page} brief={brief}>
+  {page.blocks.map((block: any) => <BlockRenderer block={block} />)}
+</BaseLayout>
