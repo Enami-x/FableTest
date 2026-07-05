@@ -1,11 +1,23 @@
 {
-  "extends": "astro/tsconfigs/strict",
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // Astro's tsconfigs/strict inlined (base + strict) so this file resolves
+  // without node_modules — the template and freshly scaffolded clients have
+  // no install yet, and an "extends" into astro/* errors in the editor.
   "compilerOptions": {
-    "strictNullChecks": true,
-    "allowJs": true,
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
+    "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowJs": true,
     "jsx": "preserve",
+    "strict": true,
     "baseUrl": ".",
     "paths": {
       "@components/*": ["src/components/*"],

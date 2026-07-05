@@ -2,9 +2,9 @@
   "client_slug": "marigold-physio",
   "checkpoint": "B",
   "status": "approved",
-  "decided_at": "2026-07-05T07:16:24.478Z",
-  "approver": "you",
-  "notes": "re-approved after client_name addition",
+  "decided_at": "2026-07-05T11:01:39.601Z",
+  "approver": "Pracheth",
+  "notes": "Re-approved after demo rebuild - no content changes",
   "reviewed_artifacts": [
     {
       "path": "artifacts/05-selected-direction.json",
@@ -16,7 +16,7 @@
     },
     {
       "path": "artifacts/06-build-brief.json",
-      "sha256": "5153994c161b5187b0ddf4b16b0e18bf7a0c1243e92d3075d586fb56dcca88f1"
+      "sha256": "5140b460f4a82f8068c0536417da4bf3bddd9ca2764cd2feff6f31ddd5a787ce"
     },
     {
       "path": "artifacts/06-deployment-waves.json",

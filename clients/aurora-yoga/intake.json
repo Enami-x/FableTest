@@ -1,0 +1,11 @@
+{
+  "client_slug": "aurora-yoga",
+  "name": "Aurora Yoga Studio",
+  "domain": "aurorayoga.co.uk",
+  "socials": [
+    { "platform": "instagram", "handle": "@aurorayogaldn" },
+    { "platform": "facebook", "handle": "AuroraYogaStudioLondon" }
+  ],
+  "notes": "SYNTHETIC DEMO CLIENT. Initial contact: independent yoga studio in Hackney, London — two teachers, ~15 classes/week (vinyasa, yin, prenatal). Currently taking bookings via Instagram DMs and a shared Google Sheet; no real website, just a linktree. Wants: online class schedule + booking, intro-offer signup, teacher bios. Mentioned a competitor 'MoreYoga' expanding nearby. Budget signal: modest but serious — likely T3 (booking).",
+  "created_at": "2026-07-05T11:47:40.339Z"
+}

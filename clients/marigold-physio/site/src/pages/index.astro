@@ -2,6 +2,9 @@
 // Homepage — data-driven from the approved build brief. The remaining pages use the
 // identical <BlockRenderer> loop via a [...slug].astro route, added once the homepage
 // direction is approved (built homepage-first on purpose).
+// Explicitly marked as prerendered for hybrid output mode.
+export const prerender = true;
+
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlockRenderer from "../components/BlockRenderer.astro";
 import brief from "../data/build-brief.json";

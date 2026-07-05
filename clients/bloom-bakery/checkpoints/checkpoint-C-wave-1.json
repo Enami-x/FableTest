@@ -1,0 +1,15 @@
+{
+  "client_slug": "bloom-bakery",
+  "checkpoint": "C",
+  "wave": "wave-1",
+  "status": "approved",
+  "decided_at": "2026-07-05T11:27:03.002Z",
+  "approver": "Pracheth",
+  "notes": "Wave 1 (brand and story pages) reviewed on preview",
+  "reviewed_artifacts": [
+    {
+      "path": "artifacts/07-build-manifest.json",
+      "sha256": "e42c22e27fe7241d0dc5ff5a3200d748470cc9481fe64bcb7331595b4d201694"
+    }
+  ]
+}

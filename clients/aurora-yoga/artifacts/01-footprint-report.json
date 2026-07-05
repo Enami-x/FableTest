@@ -1,0 +1,75 @@
+{
+  "client_slug": "aurora-yoga",
+  "stage": 1,
+  "generated_at": "2026-07-05T12:10:00Z",
+  "generated_by": "claude-code",
+  "client": {
+    "name": "Aurora Yoga Studio",
+    "domain": "aurorayoga.co.uk",
+    "contacts": ["hello@aurorayoga.co.uk (from Google Business Profile)"],
+    "industry_guess": "Independent yoga studio (vinyasa, yin, prenatal)",
+    "location": "Hackney, London, UK"
+  },
+  "web_presence": {
+    "current_site_url": "https://linktr.ee/aurorayogaldn",
+    "tech_stack": ["Linktree (bio-link page only)", "aurorayoga.co.uk registered but parked (registrar placeholder page)"],
+    "page_inventory": ["linktree: timetable photo", "linktree: intro-offer flyer (£30 / 2 weeks, DM to redeem)", "linktree: Google Maps pin", "linktree: dormant Mailchimp signup"],
+    "performance_score": null,
+    "seo_score": null
+  },
+  "socials": [
+    {
+      "platform": "Instagram",
+      "handle": "@aurorayogaldn",
+      "follower_count": 2400,
+      "activity_level": "high",
+      "tone_notes": "Warm, personal, teacher-led (Maya & Priya post to camera). Prenatal content gets the highest engagement. Schedule lives in a pinned story highlight as a photo of a printed sheet; booking via DMs, some left unanswered for days.",
+      "source": "manual"
+    },
+    {
+      "platform": "Facebook",
+      "handle": "AuroraYogaStudioLondon",
+      "follower_count": 600,
+      "activity_level": "low",
+      "tone_notes": "Effectively dormant — auto-crossposts from Instagram, last original post 4 months ago. 11 positive recommendations, several praising prenatal classes. 'Book Now' button loops back to Instagram.",
+      "source": "manual"
+    },
+    {
+      "platform": "Google Business Profile",
+      "handle": "Aurora Yoga Studio, Hackney",
+      "follower_count": null,
+      "activity_level": "medium",
+      "tone_notes": "Complete listing with hours and photos. Owner replies to reviews within a week. Q&A section has two unanswered booking questions.",
+      "source": "auto"
+    }
+  ],
+  "reviews": [
+    {
+      "platform": "Google",
+      "rating": 4.9,
+      "volume": 57,
+      "themes": ["welcoming small classes", "prenatal classes repeatedly singled out", "booking by DM is confusing/slow", "wish there was a proper schedule online"]
+    },
+    {
+      "platform": "Yell",
+      "rating": 4.5,
+      "volume": 8,
+      "themes": ["friendly teachers", "hard to find class times"]
+    }
+  ],
+  "gaps": [
+    "No real website: domain aurorayoga.co.uk is registered but parked; the only web presence is a Linktree",
+    "Booking runs on Instagram DMs + a shared Google Sheet — friction is visible in public comments and reviews; capacity questions go unanswered",
+    "Class schedule is a photo in an Instagram story highlight, three weeks stale — invisible to search engines and non-followers",
+    "Zero organic search presence for 'yoga Hackney' / 'prenatal yoga East London' — competitor MoreYoga holds the local-pack and top organic slots",
+    "Prenatal is the standout differentiator in every review channel but is not surfaced anywhere as an offer",
+    "Intro offer (£30/2 weeks) exists only as a flyer image redeemed by DM — no capture, no follow-up funnel; Mailchimp signup is dormant",
+    "Facebook is dormant and its Book Now button loops back to Instagram — a dead conversion path"
+  ],
+  "scan_meta": {
+    "date": "2026-07-05",
+    "sources_checked": ["aurorayoga.co.uk (parked)", "linktr.ee/aurorayogaldn", "Google Business Profile", "Google SERP ('yoga hackney', 'prenatal yoga east london')", "Yell listing", "manual-inputs/stage1-social-notes.md"],
+    "confidence_notes": "SYNTHETIC TEST FIXTURE — not a real scan. Entity confidence would be HIGH in a real run: intake handles match Google Business Profile and Linktree cross-references. Represents a strong-community, zero-infrastructure studio whose demand outstrips its booking workflow.",
+    "manual_sources": ["Instagram (@aurorayogaldn) and Facebook (AuroraYogaStudioLondon) — gathered by human browse per source policy, notes in manual-inputs/stage1-social-notes.md"]
+  }
+}

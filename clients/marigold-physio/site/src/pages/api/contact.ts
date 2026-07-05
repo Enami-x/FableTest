@@ -1,9 +1,10 @@
-// Contact form API route. Validates fields, logs submission, and optionally
-// forwards to a webhook (CONTACT_FORM_WEBHOOK env var) or email service.
-// Returns JSON { success, message } for the client-side fetch handler.
+﻿// Contact form API route. Validates fields, saves to local JSON database,
+// logs submission, and optionally forwards to a webhook.
+// Submissions stored in: data/submissions/contact.json
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { saveSubmission, countSubmissions } from "../../lib/storage";
 
 // Basic in-memory rate limiting (per IP, 5 requests/minute).
 const rateMap = new Map<string, { count: number; reset: number }>();
@@ -44,8 +45,22 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   try {
-    const data = await request.formData().catch(() => null);
-    const json = data ? Object.fromEntries(data.entries()) : await request.json().catch(() => null);
+    const contentType = request.headers.get("content-type") ?? "";
+    let json: Record<string, any> | null = null;
+
+    if (contentType.includes("application/json")) {
+      json = await request.json().catch(() => null);
+    } else if (contentType.includes("form")) {
+      const data = await request.formData().catch(() => null);
+      json = data ? Object.fromEntries(data.entries()) : null;
+    } else {
+      // Try JSON first, then formData as fallback
+      json = await request.clone().json().catch(() => null);
+      if (!json) {
+        const data = await request.formData().catch(() => null);
+        json = data ? Object.fromEntries(data.entries()) : null;
+      }
+    }
 
     if (!json) {
       return new Response(
@@ -54,7 +69,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       );
     }
 
-    // Honeypot spam check — if the hidden "website" field is filled, it's a bot
+    // Honeypot spam check â€” if the hidden "website" field is filled, it's a bot
     if (json.website && String(json.website).length > 0) {
       // Silently accept but don't process (bots think it worked)
       return new Response(
@@ -81,16 +96,17 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       );
     }
 
-    // Log the submission (always — serves as a backup)
-    const submission = {
-      timestamp: new Date().toISOString(),
+    // Save to file-based database
+    const submissionData = {
       ip,
       name,
       email,
       message,
       phone: String(json.phone ?? "").trim() || undefined,
     };
-    console.log("[contact-form]", JSON.stringify(submission));
+    const saved = saveSubmission("contact", submissionData);
+    const total = countSubmissions("contact");
+    console.log(`[contact-form] Saved #${total}: ${saved.id}`, JSON.stringify(submissionData));
 
     // Forward to webhook if configured
     const webhookUrl = import.meta.env.CONTACT_FORM_WEBHOOK;
@@ -99,7 +115,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(submission),
+          body: JSON.stringify(saved),
         });
       } catch (err) {
         console.error("[contact-form] Webhook delivery failed:", err);

@@ -17,7 +17,9 @@ const slug = process.argv[2];
 if (!slug) { console.error("Usage: node scripts/linkcheck.mjs <slug>"); process.exit(1); }
 const site = paths(slug).site;
 // Prefer the built output as the web root; fall back to the site dir.
-const webRoot = existsSync(join(site, "dist")) ? join(site, "dist") : site;
+// Hybrid/server Astro builds emit static files under dist/client/.
+const webRoot = existsSync(join(site, "dist", "client")) ? join(site, "dist", "client")
+  : existsSync(join(site, "dist")) ? join(site, "dist") : site;
 
 const SKIP = new Set(["node_modules", ".astro"]);
 function walk(dir) {

@@ -1,4 +1,4 @@
-// Contact form API route. Validates fields, saves to local JSON database,
+﻿// Contact form API route. Validates fields, saves to local JSON database,
 // logs submission, and optionally forwards to a webhook.
 // Submissions stored in: data/submissions/contact.json
 export const prerender = false;
@@ -69,7 +69,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       );
     }
 
-    // Honeypot spam check — if the hidden "website" field is filled, it's a bot
+    // Honeypot spam check â€” if the hidden "website" field is filled, it's a bot
     if (json.website && String(json.website).length > 0) {
       // Silently accept but don't process (bots think it worked)
       return new Response(
@@ -115,7 +115,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(submission),
+          body: JSON.stringify(saved),
         });
       } catch (err) {
         console.error("[contact-form] Webhook delivery failed:", err);

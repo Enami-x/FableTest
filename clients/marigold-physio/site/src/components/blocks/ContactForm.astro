@@ -6,7 +6,7 @@ const { block } = Astro.props;
 
 <Section>
   {block.heading && <h2 class="mb-6 text-h2">{block.heading}</h2>}
-  <form method="post" action="/api/contact" class="max-w-xl space-y-4">
+  <form id="contact-form" method="post" action="/api/contact" class="max-w-xl space-y-4">
     {
       (block.fields ?? []).map((f: any) =>
         f.type === "textarea" ? (
@@ -17,7 +17,7 @@ const { block } = Astro.props;
               name={f.name}
               required={f.required}
               rows="4"
-              class="w-full rounded border border-black/20 p-3 transition focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+              class="w-full rounded-lg border border-black/20 bg-white p-3 transition duration-200 hover:border-black/40 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
         ) : (
@@ -28,17 +28,86 @@ const { block } = Astro.props;
               name={f.name}
               type={f.type}
               required={f.required}
-              class="w-full rounded border border-black/20 p-3 transition focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+              class="w-full rounded-lg border border-black/20 bg-white p-3 transition duration-200 hover:border-black/40 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
         ),
       )
     }
+
+    {/* Honeypot field — hidden from humans, filled by bots */}
+    <div class="absolute -left-[9999px]" aria-hidden="true">
+      <label for="website">Leave empty</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    {/* Status messages */}
+    <div id="form-status" class="hidden rounded-lg p-4 text-sm font-medium" aria-live="polite"></div>
+
     <button
+      id="form-submit"
       type="submit"
-      class="btn bg-accent px-5 py-3 text-white hover:bg-accent-600 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+      class="btn bg-accent px-6 py-3 text-white transition duration-200 hover:bg-accent-600 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
     >
-      {block.submit_label ?? "Send"}
+      <span id="submit-text">{block.submit_label ?? "Send"}</span>
+      <svg id="submit-spinner" class="ml-2 hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+      </svg>
     </button>
   </form>
 </Section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status") as HTMLElement | null;
+  const submitBtn = document.getElementById("form-submit") as HTMLButtonElement | null;
+  const submitText = document.getElementById("submit-text") as HTMLElement | null;
+  const spinner = document.getElementById("submit-spinner") as HTMLElement | null;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!submitBtn || !status) return;
+
+    // Show loading state
+    submitBtn.disabled = true;
+    spinner?.classList.remove("hidden");
+    submitText && (submitText.textContent = "Sending…");
+    status.classList.add("hidden");
+
+    try {
+      const formData = new FormData(form);
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(formData.entries())),
+      });
+
+      const data = await res.json();
+
+      status.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700");
+      if (data.success) {
+        status.classList.add("bg-green-50", "text-green-700");
+        status.innerHTML = `<span class="flex items-center gap-2">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          ${data.message}
+        </span>`;
+        form.reset();
+      } else {
+        status.classList.add("bg-red-50", "text-red-700");
+        status.innerHTML = `<span class="flex items-center gap-2">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          ${data.message}
+        </span>`;
+      }
+    } catch {
+      status.classList.remove("hidden", "bg-red-50", "text-red-700", "bg-green-50", "text-green-700");
+      status.classList.add("bg-red-50", "text-red-700");
+      status.textContent = "Network error. Please check your connection and try again.";
+    } finally {
+      submitBtn.disabled = false;
+      spinner?.classList.add("hidden");
+      submitText && (submitText.textContent = form?.dataset.submitLabel ?? "Send");
+    }
+  });
+</script>

@@ -1,4 +1,4 @@
-// Newsletter signup API route. Validates email, saves to local JSON database,
+﻿// Newsletter signup API route. Validates email, saves to local JSON database,
 // and forwards to the configured newsletter service.
 // Submissions stored in: data/submissions/newsletter.json
 export const prerender = false;
@@ -64,7 +64,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       ip: clientAddress ?? "unknown",
     });
     const total = countSubmissions("newsletter");
-    console.log(`[newsletter] Saved #${total}: ${saved.id} — ${email}`);
+    console.log(`[newsletter] Saved #${total}: ${saved.id} â€” ${email}`);
 
     // Forward to Buttondown if configured
     const buttondownKey = import.meta.env.BUTTONDOWN_API_KEY;
@@ -94,7 +94,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(subscription),
+          body: JSON.stringify(saved),
         });
       } catch (err) {
         console.error("[newsletter] Webhook delivery failed:", err);

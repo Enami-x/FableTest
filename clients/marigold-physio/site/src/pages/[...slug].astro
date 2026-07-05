@@ -3,6 +3,9 @@
 // BlockRenderer loop the homepage uses. One route → all of /shop, /cafe, /sourcing,
 // /catering, /about, /contact + the legal pages. Add a page in the copy deck and it
 // appears here automatically; no per-page markup.
+// Explicitly marked as prerendered for hybrid output mode.
+export const prerender = true;
+
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlockRenderer from "../components/BlockRenderer.astro";
 import brief from "../data/build-brief.json";

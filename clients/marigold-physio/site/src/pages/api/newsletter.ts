@@ -1,8 +1,10 @@
-// Newsletter signup API route. Validates email and forwards to the configured
-// newsletter service (Buttondown by default) or logs for manual import.
+﻿// Newsletter signup API route. Validates email, saves to local JSON database,
+// and forwards to the configured newsletter service.
+// Submissions stored in: data/submissions/newsletter.json
 export const prerender = false;
 
 import type { APIRoute } from "astro";
+import { saveSubmission, countSubmissions } from "../../lib/storage";
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -17,8 +19,21 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   };
 
   try {
-    const data = await request.formData().catch(() => null);
-    const json = data ? Object.fromEntries(data.entries()) : await request.json().catch(() => null);
+    const contentType = request.headers.get("content-type") ?? "";
+    let json: Record<string, any> | null = null;
+
+    if (contentType.includes("application/json")) {
+      json = await request.json().catch(() => null);
+    } else if (contentType.includes("form")) {
+      const data = await request.formData().catch(() => null);
+      json = data ? Object.fromEntries(data.entries()) : null;
+    } else {
+      json = await request.clone().json().catch(() => null);
+      if (!json) {
+        const data = await request.formData().catch(() => null);
+        json = data ? Object.fromEntries(data.entries()) : null;
+      }
+    }
 
     if (!json) {
       return new Response(
@@ -43,12 +58,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
       );
     }
 
-    const subscription = {
-      timestamp: new Date().toISOString(),
+    // Save to file-based database
+    const saved = saveSubmission("newsletter", {
       email,
       ip: clientAddress ?? "unknown",
-    };
-    console.log("[newsletter]", JSON.stringify(subscription));
+    });
+    const total = countSubmissions("newsletter");
+    console.log(`[newsletter] Saved #${total}: ${saved.id} â€” ${email}`);
 
     // Forward to Buttondown if configured
     const buttondownKey = import.meta.env.BUTTONDOWN_API_KEY;
@@ -78,7 +94,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         await fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(subscription),
+          body: JSON.stringify(saved),
         });
       } catch (err) {
         console.error("[newsletter] Webhook delivery failed:", err);

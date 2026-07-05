@@ -2,13 +2,13 @@
   "client_slug": "marigold-physio",
   "checkpoint": "C",
   "status": "approved",
-  "decided_at": "2026-07-05T10:35:00.534Z",
-  "approver": "integration-audit",
-  "notes": "Re-approved after Astro rebuild",
+  "decided_at": "2026-07-05T11:01:39.658Z",
+  "approver": "Pracheth",
+  "notes": "Re-approved after demo rebuild",
   "reviewed_artifacts": [
     {
       "path": "artifacts/07-build-manifest.json",
-      "sha256": "15f1735514e708e59d10d98ce6975716640132095ee6355f4126961623e68fd2"
+      "sha256": "39b9c2f8ecc3de4297c40f9a75148eae7ecd4724e109f4f5329a56560d1e7703"
     }
   ]
 }
